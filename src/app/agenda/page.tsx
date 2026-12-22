@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 import { Cabecera } from "@/components/cabecera";
 import { enMadrid, esFechaValida } from "@/dominio/tiempo";
-import { obtenerProfesionales } from "@/servidor/catalogo";
+import { obtenerCatalogo } from "@/servidor/catalogo";
 import { exigirAcceso } from "@/servidor/sesion";
 
 // Provisional: las citas y los huecos llegan con la historia 2 (T044).
 export default async function Agenda({ searchParams }: PageProps<"/agenda">) {
   const { contexto } = await exigirAcceso();
-  const catalogo = await obtenerProfesionales(contexto);
+  const catalogo = await obtenerCatalogo(contexto);
   if (!catalogo.ok) redirect("/entrar");
 
   const pedido = await searchParams;

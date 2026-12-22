@@ -80,22 +80,22 @@ desde `/citas/nueva` e intentar otras que la pisen, una a una y a la vez.
 
 ### Pruebas de la historia 1
 
-- [ ] T023 [P] [US1] Escribir los tests de horario, cuartos de hora, hora pasada, especialidad, fin calculado y orden de los rechazos `[RN2] [RN3] [RN6] [RN7] [RN8]` en `tests/unidad/reglas-cita.test.ts`
-- [ ] T024 [P] [US1] Escribir los tests de alta `[H1-E1]` a `[H1-E7]`, `[H1-E9]` y `[H1-E10]`, de solape por cada lado, del mismo paciente con dos profesionales y de datos de otra clínica en `tests/integracion/crear-cita.test.ts`
-- [ ] T025 [P] [US1] Escribir el test de 100 rondas de 10 reservas simultáneas `[RN1] [H1-E5] [SC-001]`, que exige una cita, nueve `hueco_ocupado` y ningún otro error por ronda, y añadir reservas simultáneas que se pisan solo en parte, en `tests/integracion/solape-simultaneo.test.ts`
-- [ ] T026 [P] [US1] Escribir los tests de búsqueda por nombre sin tildes o por teléfono, límite de 20, creación de ficha y separación entre clínicas `[FR-005] [FR-006] [FR-019]` en `tests/integracion/pacientes.test.ts`
-- [ ] T027 [P] [US1] Escribir el recorrido de alta en ambos tamaños, con paciente nuevo, rechazo que conserva los datos, doble pulsación, cambio de profesional y acceso caducado, tras el que el alta aparece vacía al volver a entrar, `[H1-E1] [H1-E2] [H1-E8] [H1-E9]` en `tests/e2e/reservar.spec.ts`
+- [X] T023 [P] [US1] Escribir los tests de horario, cuartos de hora, hora pasada, especialidad, fin calculado y orden de los rechazos `[RN2] [RN3] [RN6] [RN7] [RN8]` en `tests/unidad/reglas-cita.test.ts`
+- [X] T024 [P] [US1] Escribir los tests de alta `[H1-E1]` a `[H1-E7]`, `[H1-E9]` y `[H1-E10]`, de solape por cada lado, del mismo paciente con dos profesionales y de datos de otra clínica en `tests/integracion/crear-cita.test.ts`
+- [X] T025 [P] [US1] Escribir el test de 100 rondas de 10 reservas simultáneas `[RN1] [H1-E5] [SC-001]`, que exige una cita, nueve `hueco_ocupado` y ningún otro error por ronda, y añadir reservas simultáneas que se pisan solo en parte, en `tests/integracion/solape-simultaneo.test.ts`
+- [X] T026 [P] [US1] Escribir los tests de búsqueda por nombre sin tildes o por teléfono, límite de 20, creación de ficha y separación entre clínicas `[FR-005] [FR-006] [FR-019]` en `tests/integracion/pacientes.test.ts`
+- [X] T027 [P] [US1] Escribir el recorrido de alta en ambos tamaños, con paciente nuevo, rechazo que conserva los datos, doble pulsación, cambio de profesional y acceso caducado, tras el que el alta aparece vacía al volver a entrar, `[H1-E1] [H1-E2] [H1-E8] [H1-E9]` en `tests/e2e/reservar.spec.ts`
 
 ### Implementación de la historia 1
 
-- [ ] T028 [P] [US1] Implementar las reglas puras de RN2, RN3, RN6, RN7 y RN8 en `src/dominio/reglas-cita.ts`
-- [ ] T029 [P] [US1] Implementar la lectura de profesionales y servicios en `src/servidor/catalogo.ts`
-- [ ] T030 [P] [US1] Implementar búsqueda y creación de fichas en `src/servidor/pacientes.ts`, validando data-model.md `paciente.nombre`, data-model.md `paciente.telefono` y data-model.md `paciente.email`
-- [ ] T031 [US1] Implementar `crearCita` en `src/servidor/citas.ts` con la secuencia «Registrar una cita» de data-model.md, y traducir únicamente el error `23P01` de `cita_sin_solape` a `hueco_ocupado`
-- [ ] T032 [US1] Exponer `buscarPacientes` y `crearPaciente` en `src/acciones/pacientes.ts` y `crearCita` en `src/acciones/citas.ts`, con validación de entrada y los resultados de contracts/acciones.md
-- [ ] T033 [P] [US1] Crear el buscador de pacientes, que muestra nombre y teléfono, y la ficha nueva en `src/components/citas/selector-paciente.tsx`
-- [ ] T034 [US1] Crear el formulario con resumen de fin, duración y precio, botón desactivado durante el envío y rechazos anunciados en `src/components/citas/formulario-cita.tsx`
-- [ ] T035 [US1] Crear la página `/citas/nueva`, que valida los valores iniciales de la dirección, en `src/app/citas/nueva/page.tsx`, y volver tras el alta a la agenda del profesional y el día elegidos
+- [X] T028 [P] [US1] Implementar las reglas puras de RN2, RN3, RN6, RN7 y RN8 en `src/dominio/reglas-cita.ts`
+- [X] T029 [P] [US1] Implementar la lectura de profesionales y servicios en `src/servidor/catalogo.ts`
+- [X] T030 [P] [US1] Implementar búsqueda y creación de fichas en `src/servidor/pacientes.ts`, validando data-model.md `paciente.nombre`, data-model.md `paciente.telefono` y data-model.md `paciente.email`
+- [X] T031 [US1] Implementar `crearCita` en `src/servidor/citas.ts` con la secuencia «Registrar una cita» de data-model.md, y traducir únicamente el error `23P01` de `cita_sin_solape` a `hueco_ocupado`
+- [X] T032 [US1] Exponer `buscarPacientes` y `crearPaciente` en `src/acciones/pacientes.ts` y `crearCita` en `src/acciones/citas.ts`, con validación de entrada y los resultados de contracts/acciones.md
+- [X] T033 [P] [US1] Crear el buscador de pacientes, que muestra nombre y teléfono, y la ficha nueva en `src/components/citas/selector-paciente.tsx`
+- [X] T034 [US1] Crear el formulario con resumen de fin, duración y precio, botón desactivado durante el envío y rechazos anunciados en `src/components/citas/formulario-cita.tsx`
+- [X] T035 [US1] Crear la página `/citas/nueva`, que valida los valores iniciales de la dirección, en `src/app/citas/nueva/page.tsx`, y volver tras el alta a la agenda del profesional y el día elegidos
 
 **Control**: T023 a T027 en verde; cero solapes tras las 100 rondas.
 

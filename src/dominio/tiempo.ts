@@ -33,3 +33,7 @@ export function esFechaValida(texto: string): boolean {
     return false;
   }
 }
+
+export function esHoraValida(texto: string): boolean {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(texto);
+}
