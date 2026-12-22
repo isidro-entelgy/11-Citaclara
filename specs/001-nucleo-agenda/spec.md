@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-22
 
-**Estado**: Borrador
+**Estado**: Aprobada el 2026-12-22
 
 **Petición original**: «Núcleo de agenda de CitaClara para clínicas pequeñas (2-5 profesionales): la
 recepción gestiona la agenda y los pacientes solo existen como fichas. Incluye clínica,
@@ -193,7 +193,8 @@ comparar el resultado completo.
 - **Cita rechazada tras crear una ficha nueva**: la ficha se conserva y sigue elegida para el siguiente
   intento.
 - **Mismo paciente a la misma hora con dos profesionales**: ambas citas se registran, sin aviso.
-- **El acceso caduca mientras se rellena un alta**: la cita no se registra y se pide la clave de nuevo.
+- **El acceso caduca mientras se rellena un alta**: la cita no se registra, se pide la clave de nuevo y
+  los datos introducidos se descartan. Es la única excepción a FR-004.
 - **Dato de demostración que falta y choca con una cita añadida**: al volver a cargar, prevalece la cita
   añadida y la de demostración que la solaparía no se carga.
 - **Pacientes con el mismo nombre**: el teléfono permite distinguirlos al elegirlos.
@@ -254,6 +255,9 @@ comparar el resultado completo.
   hueco que cumple RN8 y no ha pasado.
 - **FR-014**: Tras crear una cita o cambiar su estado, la agenda DEBE reflejarlo sin que recepción
   tenga que hacer nada más.
+- **FR-027**: Mientras la agenda esté abierta, las acciones de cada cita y los huecos que se pueden
+  reservar DEBEN ajustarse a la hora actual en un máximo de 1 minuto, sin que recepción tenga que
+  recargarla.
 
 **Estados**
 
@@ -300,9 +304,10 @@ comparar el resultado completo.
 
 - **FR-023**: La demostración DEBE incluir las 8 semanas anteriores a la fecha de referencia, con todas
   sus citas cerradas: entre el 9 % y el 11 % no asistidas, entre el 7 % y el 9 % canceladas y el resto
-  completadas.
-- **FR-024**: La demostración DEBE incluir citas reservadas en las 2 semanas que empiezan en la fecha
-  de referencia, dejando también huecos libres.
+  completadas. Cada profesional DEBE tener entre 4 y 8 citas cada día laborable de ese periodo.
+- **FR-024**: La demostración DEBE incluir, en las 2 semanas que empiezan en la fecha de referencia,
+  entre 3 y 6 citas reservadas por profesional y día laborable, y dejar cada uno de esos días al menos
+  un hueco libre de 60 minutos o más.
 - **FR-025**: La carga desde cero con la misma semilla y la misma fecha de referencia DEBE producir
   exactamente los mismos datos. Estos DEBEN cumplir todas las reglas, salvo RN2, que no se aplica a la historia de
   demostración.

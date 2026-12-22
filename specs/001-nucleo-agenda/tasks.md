@@ -35,13 +35,13 @@ que el código, y deben fallar por el motivo esperado antes de implementar.
 
 **Objetivo**: proyecto que compila, con sus herramientas de prueba comprobadas.
 
-- [ ] T001 Obtener de la persona responsable del producto la aprobación de `specs/001-nucleo-agenda/spec.md` y su propietario; reflejar el estado en la spec y crear `specs/MAPA.md` con spec, propietario y estado. Un agente no puede decidir ninguno de los dos datos. **Bloquea todas las demás tareas**
+- [X] T001 Obtener de la persona responsable del producto la aprobación de `specs/001-nucleo-agenda/spec.md` y su propietario; reflejar el estado en la spec y crear `specs/MAPA.md` con spec, propietario y estado. Un agente no puede decidir ninguno de los dos datos. **Bloquea todas las demás tareas**
 - [ ] T002 Crear la aplicación con `create-next-app` 16.5.3 en una carpeta temporal y trasladarla a la raíz sin sobrescribir archivos existentes; en `package.json`, fijar las versiones de [research.md](./research.md) (D1, D2, D5, D6 y D9), usar `@types/node` 24, definir los comandos `dev`, `build`, `start`, `verificar`, `test`, `test:e2e`, `migrar` y `demo` de [quickstart.md](./quickstart.md) y generar `package-lock.json`
 - [ ] T003 [P] Activar el modo estricto y las importaciones con extensión `.ts` en `tsconfig.json`, y desactivar `cacheComponents` en `next.config.ts`
 - [ ] T004 [P] Configurar formato y análisis con Biome 2 en `biome.json`
 - [ ] T005 [P] Definir PostgreSQL 18.7 con comprobación de salud y volumen propio, accesible solo desde el equipo local, en `compose.yaml`; documentar `DATABASE_URL`, `DATABASE_URL_PRUEBAS`, `CLAVE_SAL` y `CLAVE_DEMO` sin valores reales en `.env.example`; excluir `.env.local` en `.gitignore`
 - [ ] T006 [P] Configurar Vitest 5 con proyectos de unidad e integración en `vitest.config.ts` y comprobar que ejecuta TypeScript 7 con un test mínimo en `tests/unidad/entorno.test.ts`
-- [ ] T007 [P] Configurar Playwright con Chromium, tamaños de 1366 y 360 px y servidor compilado en el puerto 3100 contra `DATABASE_URL_PRUEBAS` en `playwright.config.ts`; comprobar Playwright y axe con un test mínimo en `tests/e2e/entorno.spec.ts`
+- [ ] T007 [P] Configurar Playwright con Chromium, tamaños de 1366 y 360 px y servidor compilado en el puerto 3100 contra `DATABASE_URL_PRUEBAS` en `playwright.config.ts`; comprobar Playwright y axe con un test mínimo que no necesite base de datos en `tests/e2e/entorno.spec.ts`
 - [ ] T008 Inicializar shadcn/ui con Base UI en `components.json` y añadir a `src/components/ui/` solo los componentes que piden las pantallas: botón, campo, etiqueta, selector, diálogo y aviso
 - [ ] T009 Definir en `src/app/globals.css` las variables OKLCH, tamaños, bordes, foco y movimiento reducido de la dirección visual de [contracts/pantallas.md](./contracts/pantallas.md), y cargar Geist Variable con idioma `es-ES` en `src/app/layout.tsx`
 
@@ -57,7 +57,7 @@ que el código, y deben fallar por el motivo esperado antes de implementar.
 - [ ] T011 [P] Crear las extensiones y las tablas `clinica` y `acceso` en `db/migraciones/001_clinica_y_acceso.sql`, según data-model.md `clinica.id`, data-model.md `clinica.nombre`, data-model.md `clinica.clave_huella`, data-model.md `clinica.demo_semilla`, data-model.md `clinica.demo_fecha_referencia`, data-model.md `acceso.huella`, data-model.md `acceso.clinica_id` y data-model.md `acceso.caduca_en`
 - [ ] T012 [P] Crear las tablas `profesional`, `servicio` y `paciente` en `db/migraciones/002_catalogo_y_pacientes.sql`, con `UNIQUE (clinica_id, id)` en las tres, según data-model.md `profesional.id`, data-model.md `profesional.clinica_id`, data-model.md `profesional.nombre`, data-model.md `profesional.especialidad`, data-model.md `servicio.id`, data-model.md `servicio.clinica_id`, data-model.md `servicio.nombre`, data-model.md `servicio.especialidad`, data-model.md `servicio.duracion_min`, data-model.md `servicio.precio_centimos`, data-model.md `paciente.id`, data-model.md `paciente.clinica_id`, data-model.md `paciente.nombre`, data-model.md `paciente.telefono` y data-model.md `paciente.email`
 - [ ] T013 [P] Crear la tabla `cita`, sus claves foráneas compuestas y la restricción `cita_sin_solape` en `db/migraciones/003_citas.sql`, según «Restricciones principales» de data-model.md y data-model.md `cita.id`, data-model.md `cita.clinica_id`, data-model.md `cita.profesional_id`, data-model.md `cita.servicio_id`, data-model.md `cita.paciente_id`, data-model.md `cita.inicio`, data-model.md `cita.fin` y data-model.md `cita.estado`
-- [ ] T014 Crear la preparación global, que genera y migra `citaclara_pruebas` y se niega a usar la base de desarrollo, en `tests/integracion/preparacion.ts`, y utilidades que crean una clínica aislada con catálogo, paciente, citas y acceso en `tests/utilidades/clinica.ts`
+- [ ] T014 Crear en `tests/utilidades/base-pruebas.ts` la preparación que genera y migra `citaclara_pruebas` y se niega a usar la base de desarrollo; usarla como preparación global de Vitest en `tests/integracion/preparacion.ts` y de Playwright en `tests/e2e/preparacion.ts`, enlazadas desde `vitest.config.ts` y `playwright.config.ts`; y crear utilidades que crean una clínica aislada con catálogo, paciente, citas y acceso en `tests/utilidades/clinica.ts`
 - [ ] T015 Comprobar en `tests/integracion/esquema.test.ts` que la base rechaza por sí sola solapes `[RN1]`, inicios fuera del cuarto de hora `[RN8]`, estados desconocidos `[RN4]` y citas que mezclan clínicas `[FR-019]`, y que repetir las migraciones no cambia nada
 - [ ] T016 [P] Definir los tipos del negocio, los motivos de rechazo y sus mensajes exactos en `src/dominio/tipos.ts` y `src/dominio/mensajes.ts`
 - [ ] T017 [P] Escribir los tests de fechas, horas, precios y cambio de hora de marzo y octubre `[FR-020]` en `tests/unidad/formato.test.ts`
@@ -84,7 +84,7 @@ desde `/citas/nueva` e intentar otras que la pisen, una a una y a la vez.
 - [ ] T024 [P] [US1] Escribir los tests de alta `[H1-E1]` a `[H1-E7]`, `[H1-E9]` y `[H1-E10]`, de solape por cada lado, del mismo paciente con dos profesionales y de datos de otra clínica en `tests/integracion/crear-cita.test.ts`
 - [ ] T025 [P] [US1] Escribir el test de 100 rondas de 10 reservas simultáneas `[RN1] [H1-E5] [SC-001]`, que exige una cita, nueve `hueco_ocupado` y ningún otro error por ronda, y añadir reservas simultáneas que se pisan solo en parte, en `tests/integracion/solape-simultaneo.test.ts`
 - [ ] T026 [P] [US1] Escribir los tests de búsqueda por nombre sin tildes o por teléfono, límite de 20, creación de ficha y separación entre clínicas `[FR-005] [FR-006] [FR-019]` en `tests/integracion/pacientes.test.ts`
-- [ ] T027 [P] [US1] Escribir el recorrido de alta en ambos tamaños, con paciente nuevo, rechazo que conserva los datos, doble pulsación, cambio de profesional y acceso caducado `[H1-E1] [H1-E2] [H1-E8] [H1-E9]` en `tests/e2e/reservar.spec.ts`
+- [ ] T027 [P] [US1] Escribir el recorrido de alta en ambos tamaños, con paciente nuevo, rechazo que conserva los datos, doble pulsación, cambio de profesional y acceso caducado, tras el que el alta aparece vacía al volver a entrar, `[H1-E1] [H1-E2] [H1-E8] [H1-E9]` en `tests/e2e/reservar.spec.ts`
 
 ### Implementación de la historia 1
 
@@ -111,7 +111,7 @@ desde `/citas/nueva` e intentar otras que la pisen, una a una y a la vez.
 
 - [ ] T036 [P] [US2] Escribir los tests de huecos, día vacío, fin de semana, estados que no ocupan y hora propuesta, incluido el caso de las 12:07, `[H2-E1] [H2-E2] [H2-E4] [H2-E5] [H2-E6]` en `tests/unidad/huecos.test.ts`
 - [ ] T037 [P] [US2] Escribir los tests de orden, límites del día en Madrid, citas que no ocupan tiempo y separación entre clínicas `[FR-008] [FR-009] [FR-012] [FR-019]` en `tests/integracion/agenda.test.ts`
-- [ ] T038 [P] [US2] Escribir el recorrido por profesionales y días, alta desde un hueco, actualización posterior y clínica cerrada en ambos tamaños `[H2-E1]` a `[H2-E6]` y `[FR-014]` en `tests/e2e/agenda.spec.ts`
+- [ ] T038 [P] [US2] Escribir el recorrido por profesionales y días, alta desde un hueco, actualización posterior y clínica cerrada en ambos tamaños `[H2-E1]` a `[H2-E6]` y `[FR-014]`, y comprobar con el reloj del navegador que un hueco deja de ser reservable al pasar su hora `[FR-027]`, en `tests/e2e/agenda.spec.ts`
 
 ### Implementación de la historia 2
 
@@ -119,7 +119,7 @@ desde `/citas/nueva` e intentar otras que la pisen, una a una y a la vez.
 - [ ] T040 [US2] Implementar `obtenerAgenda` en `src/servidor/agenda.ts`
 - [ ] T041 [P] [US2] Crear el selector de profesional, fecha, día anterior, día siguiente y «Hoy» en `src/components/agenda/navegacion-agenda.tsx`
 - [ ] T042 [P] [US2] Crear la tarjeta de cita con texto e icono de estado en `src/components/agenda/tarjeta-cita.tsx` y la de hueco con «Reservar» en `src/components/agenda/tarjeta-hueco.tsx`
-- [ ] T043 [US2] Componer la columna del día, la sección «No ocupan tiempo» y el aviso de clínica cerrada en `src/components/agenda/agenda-dia.tsx`
+- [ ] T043 [US2] Componer la columna del día, la sección «No ocupan tiempo» y el aviso de clínica cerrada, y ajustar los huecos reservables a la hora actual cada minuto y al recuperar la pestaña `[FR-027]`, en `src/components/agenda/agenda-dia.tsx`
 - [ ] T044 [US2] Sustituir la agenda provisional por la definitiva, con panel lateral a 1366 px y una columna a 360 px, en `src/app/agenda/page.tsx`
 
 **Control**: las historias 1 y 2 funcionan juntas y por separado.
@@ -136,14 +136,14 @@ de un segundo cambio.
 ### Pruebas de la historia 3
 
 - [ ] T045 [P] [US3] Escribir los tests de acciones permitidas antes, justo en y después de la hora de inicio `[RN4] [FR-015] [FR-016] [H3-E4]` en `tests/unidad/estados-cita.test.ts`
-- [ ] T046 [P] [US3] Escribir los tests de `[H3-E1]` a `[H3-E5]`, dos cambios simultáneos, reservar mientras se cancela o completa y citas de otra clínica `[RN1] [RN4] [FR-019]`, sin interbloqueos, en `tests/integracion/cambiar-estado.test.ts`
-- [ ] T047 [P] [US3] Escribir el recorrido de las tres acciones, confirmar y no confirmar, y hueco liberado en ambos tamaños `[H3-E1]` a `[H3-E6]` en `tests/e2e/estados.spec.ts`
+- [ ] T046 [P] [US3] Escribir los tests de `[H3-E1]` a `[H3-E5]`, dos cambios simultáneos, reservar mientras se cancela o completa y citas de otra clínica `[RN1] [RN4] [FR-019]`, sin interbloqueos, y comprobar que cancelar nunca produce «no asistida» y que una cita terminada sigue reservada hasta que alguien la marca `[RN5]`, en `tests/integracion/cambiar-estado.test.ts`
+- [ ] T047 [P] [US3] Escribir el recorrido de las tres acciones, confirmar y no confirmar, y hueco liberado en ambos tamaños `[H3-E1]` a `[H3-E6]`, y la aparición de «Completada» y «No asistida» al llegar la hora de inicio con la agenda abierta `[FR-027]`, en `tests/e2e/estados.spec.ts`
 
 ### Implementación de la historia 3
 
 - [ ] T048 [P] [US3] Implementar los cambios permitidos en `src/dominio/estados-cita.ts`
 - [ ] T049 [US3] Añadir `cambiarEstadoCita` a `src/servidor/citas.ts` con la secuencia «Cambiar el estado» de data-model.md, y exponerla en `src/acciones/citas.ts`
-- [ ] T050 [US3] Crear las acciones y su diálogo de confirmación en `src/components/agenda/acciones-cita.tsx` e integrarlos en `src/components/agenda/tarjeta-cita.tsx`
+- [ ] T050 [US3] Crear las acciones y su diálogo de confirmación en `src/components/agenda/acciones-cita.tsx` e integrarlos en `src/components/agenda/tarjeta-cita.tsx`, con las acciones ajustadas a la hora actual de T043 `[FR-027]`
 
 **Control**: cada cita se cierra una sola vez y la agenda lo refleja.
 
@@ -179,13 +179,13 @@ desde la fase 2; aquí se añaden la entrada, la salida y la caducidad visible.
 
 ### Pruebas de la historia 5
 
-- [ ] T056 [P] [US5] Escribir los tests del generador: catálogo exacto, 40 pacientes, periodos, porcentajes, huecos libres, reglas cumplidas y varias fechas de referencia, incluido un fin de semana y un cambio de hora, `[FR-022]` a `[FR-025]` en `tests/unidad/generador-demo.test.ts`
+- [ ] T056 [P] [US5] Escribir los tests del generador: catálogo exacto, 40 pacientes, periodos, porcentajes, citas por profesional y día, hueco diario mínimo de 60 minutos, reglas cumplidas y varias fechas de referencia, incluido un fin de semana y un cambio de hora, `[FR-022]` a `[FR-025]` en `tests/unidad/generador-demo.test.ts`
 - [ ] T057 [P] [US5] Escribir los tests de dos cargas idénticas, recarga tras añadir y completar citas, choque con una cita añadida, fecha y semilla conservadas, fallo sin cambios parciales y otra clínica intacta `[H5-E1]` a `[H5-E4]`, `[FR-026]`, `[SC-002]` y `[SC-007]` en `tests/integracion/carga-demo.test.ts`, usando bases temporales propias
 
 ### Implementación de la historia 5
 
 - [ ] T058 [P] [US5] Definir profesionales, servicios y nombres ficticios en `src/demo/catalogo.ts`
-- [ ] T059 [US5] Implementar el generador determinista, con identificadores estables y estados por cupos según D8 de research.md, en `src/demo/generador.ts`
+- [ ] T059 [US5] Implementar el generador determinista, con identificadores estables y estados por cupos según D8 de research.md, y los volúmenes de FR-023 y FR-024, en `src/demo/generador.ts`
 - [ ] T060 [US5] Implementar la carga transaccional, que bloquea a los profesionales por orden de `id`, en `src/demo/cargar.ts`, respetando data-model.md `clinica.demo_semilla` y data-model.md `clinica.demo_fecha_referencia`
 - [ ] T061 [US5] Crear el comando con las opciones, validaciones, resumen y códigos de salida de [contracts/carga-demo.md](./contracts/carga-demo.md) en `scripts/demo.ts`
 

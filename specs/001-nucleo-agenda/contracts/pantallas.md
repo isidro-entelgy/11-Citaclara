@@ -24,6 +24,8 @@ Las direcciones no contienen nombres, teléfonos ni emails.
 - Cada cita reservada ofrece solo las acciones permitidas. Todas piden confirmación con el paciente, la
   hora, el nuevo estado y «No se podrá deshacer».
 - En fin de semana se muestra «La clínica está cerrada» y ningún hueco.
+- Con la agenda abierta, los huecos reservables y las acciones se ajustan a la hora actual cada minuto y al
+  recuperar la pestaña (FR-027). No se avisa en directo de cambios hechos desde otro equipo.
 
 ## Alta de cita
 
@@ -39,7 +41,8 @@ Las direcciones no contienen nombres, teléfonos ni emails.
 ## Caducidad
 
 Al cumplirse las 12 horas, la página retira los datos y lleva a `/entrar`. Se comprueba también al volver
-a una pestaña o a una página anterior.
+a una pestaña o a una página anterior. Los datos de un alta sin registrar se descartan: al volver a entrar,
+el formulario aparece vacío.
 
 ## Dirección visual
 

@@ -47,7 +47,7 @@ No quedan aspectos por aclarar.
 
 | Principio | Resultado | Cómo se cumple |
 |---|---|---|
-| I. La spec va primero | Pendiente antes de implementar | El plan no añade comportamiento, pero la spec sigue en «Borrador» y falta `specs/MAPA.md` con su propietario |
+| I. La spec va primero | Cumple | Spec aprobada el 2026-12-22 y propietario registrado en `specs/MAPA.md` |
 | II. Números | Cumple | Céntimos enteros, instantes con zona horaria y formato único `es-ES` |
 | III. Solape | Cumple | Restricción en la base de datos, turno por profesional y pruebas simultáneas |
 | IV. Simplicidad | Cumple | Una aplicación, seis tablas, sin API pública, ORM ni librería de autenticación |
@@ -56,8 +56,7 @@ No quedan aspectos por aclarar.
 | VII. Interfaz clara | Cumple | Contrato de pantallas, mensajes sin jerga y pruebas de accesibilidad |
 | VIII. Español | Cumple | Interfaz, documentación, datos y vocabulario de negocio en el código |
 
-**Resultado**: el diseño no incumple ningún principio y se pueden generar las tareas. La aprobación de la
-spec y su propietario corresponden a la persona responsable del producto y **bloquean la implementación**.
+**Resultado**: el diseño no incumple ningún principio y la implementación puede empezar.
 
 ## Estructura del proyecto
 
