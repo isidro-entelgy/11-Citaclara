@@ -1,0 +1,340 @@
+# Especificación de feature: Núcleo de agenda
+
+**Rama**: `001-nucleo-agenda`
+
+**Creada**: 2026-12-22
+
+**Estado**: Borrador
+
+**Petición original**: «Núcleo de agenda de CitaClara para clínicas pequeñas (2-5 profesionales): la
+recepción gestiona la agenda y los pacientes solo existen como fichas. Incluye clínica,
+profesionales, servicios, pacientes y citas; la garantía de no solape; la agenda del día por
+profesional; el alta de citas y su cierre como completada, cancelada o no asistida; el acceso con
+clave de clínica; y los datos de demostración de Clínica Eleva.»
+
+## Escenarios de usuario y pruebas *(obligatorio)*
+
+### Historia 1 - Reservar una cita sin solapes (Prioridad: P1)
+
+Un paciente llama o está en el mostrador. Recepción elige profesional, servicio, paciente, día y
+hora, y registra la cita. La hora de fin sale de la duración del servicio. Si el profesional ya está
+ocupado en algún momento de ese intervalo, la cita no se registra y recepción sabe por qué.
+
+**Por qué esta prioridad**: evitar el solape es la promesa básica del producto (constitución,
+principio III).
+
+**Prueba independiente**: con un profesional, un servicio y un paciente ya cargados, registrar una
+cita e intentar después otras que la pisen, una a una y a la vez.
+
+**Escenarios de aceptación**:
+
+1. **Dado** que María está libre mañana de 10:00 a 11:00, **cuando** recepción le reserva a las
+   10:00 una sesión de fisioterapia de 45 minutos, **entonces** la cita queda reservada de 10:00 a
+   10:45.
+2. **Dado** que María tiene una cita reservada de 10:00 a 10:45, **cuando** recepción intenta
+   reservarle otra a las 10:30, **entonces** la cita no se registra, un mensaje indica que María ya
+   está ocupada a esa hora y se conservan los datos introducidos.
+3. **Dado** que María tiene una cita de 10:00 a 10:45, **cuando** recepción le reserva otra a las
+   10:45, **entonces** la cita se registra, porque empezar justo cuando acaba la anterior no es un
+   solape.
+4. **Dado** que María está ocupada de 10:00 a 10:45, **cuando** recepción reserva a Jorge a las
+   10:00 con otro paciente, **entonces** la cita se registra.
+5. **Dado** un hueco libre, **cuando** llegan a la vez dos reservas que se pisan para el mismo
+   profesional, **entonces** solo una queda registrada y la otra recibe el aviso de que el hueco ya
+   está ocupado.
+6. **Dado** que son las 12:00, **cuando** recepción intenta reservar una cita para hoy a las 11:30,
+   **entonces** la cita no se registra y un mensaje indica que esa hora ya ha pasado.
+7. **Dado** un día laborable, **cuando** recepción intenta reservar a las 19:30 una sesión de
+   fisioterapia de 45 minutos, **entonces** la cita no se registra y un mensaje indica que terminaría
+   fuera del horario de atención. A las 19:15 sí se registra, porque termina a las 20:00.
+8. **Dado** un paciente que llama por primera vez, **cuando** recepción crea su ficha durante el alta,
+   **entonces** queda elegido para la cita y se conservan el profesional, el servicio, el día y la hora.
+9. **Dado** que recepción ha elegido a María, **cuando** consulta los servicios disponibles,
+   **entonces** ve los de fisioterapia y ninguno de nutrición.
+
+---
+
+### Historia 2 - Consultar la agenda del día (Prioridad: P1)
+
+Recepción elige un profesional y un día, y ve de un vistazo qué horas tiene ocupadas y cuáles libres.
+Desde un hueco libre puede empezar el alta de una cita.
+
+**Por qué esta prioridad**: es la pantalla de trabajo de recepción; sin ella no se puede ofrecer una
+hora al paciente.
+
+**Prueba independiente**: cargar un día con citas conocidas y comprobar que la agenda muestra cada
+cita y cada hueco con su inicio y su fin.
+
+**Escenarios de aceptación**:
+
+1. **Dado** que Lucía tiene citas de 10:00 a 10:30 y de 11:00 a 11:45, **cuando** recepción abre su
+   agenda de ese día, **entonces** ve ambas citas con hora, paciente, servicio y estado, y ve libre
+   el hueco de 10:30 a 11:00.
+2. **Dado** un profesional sin citas un día laborable, **cuando** recepción abre su agenda, **entonces** ve
+   libre todo el horario de atención, de 9:00 a 20:00.
+3. **Dado** que recepción está viendo la agenda de María, **cuando** cambia de profesional o de día,
+   **entonces** ve la agenda correspondiente, con el profesional y la fecha completa siempre a la
+   vista.
+4. **Dado** un hueco libre, **cuando** recepción lo elige, **entonces** empieza el alta con el
+   profesional, el día y la hora de inicio del hueco ya rellenos.
+5. **Dado** que una cita se ha cancelado y su hueco se ha vuelto a reservar, **cuando** recepción abre
+   la agenda, **entonces** ve la cita nueva como ocupada y distingue la cancelada, que no aparece
+   ocupando tiempo.
+6. **Dado** un sábado o un domingo, **cuando** recepción abre la agenda, **entonces** ve que la clínica
+   está cerrada y no se le ofrece ningún hueco.
+
+---
+
+### Historia 3 - Registrar qué pasó con cada cita (Prioridad: P2)
+
+Recepción marca una cita reservada como completada, cancelada o no asistida.
+
+**Por qué esta prioridad**: mantiene la agenda fiel a la realidad y libera los huecos cancelados,
+aunque reservar y consultar ya aportan valor sin ello.
+
+**Prueba independiente**: partir de citas reservadas, aplicar cada acción y comprobar el estado final,
+el efecto en el hueco y el rechazo de cualquier segundo cambio.
+
+**Escenarios de aceptación**:
+
+1. **Dado** una cita reservada que ya ha empezado, **cuando** recepción la marca como completada,
+   **entonces** queda completada y su intervalo sigue ocupado.
+2. **Dado** una cita reservada para mañana, **cuando** recepción la cancela, **entonces** queda
+   cancelada y su intervalo vuelve a estar libre.
+3. **Dado** una cita reservada cuya hora de inicio ha pasado sin que llegue el paciente, **cuando**
+   recepción la marca como no asistida, **entonces** queda no asistida y deja de ocupar tiempo.
+4. **Dado** una cita reservada que aún no ha empezado, **cuando** recepción consulta sus acciones,
+   **entonces** puede cancelarla, pero no marcarla como completada ni como no asistida.
+5. **Dado** una cita cancelada, completada o no asistida, **cuando** se intenta cambiar su estado,
+   **entonces** el cambio se rechaza y la cita sigue como estaba.
+
+---
+
+### Historia 4 - Entrar con la clave de la clínica (Prioridad: P2)
+
+Recepción entra con la clave de su clínica. Quien no la tiene no ve ningún dato.
+
+**Por qué esta prioridad**: la agenda contiene datos personales; es necesaria antes de usarla con
+pacientes reales, aunque el valor de la agenda se puede demostrar sin ella.
+
+**Prueba independiente**: intentar ver la agenda sin clave, con una errónea y con la correcta.
+
+**Escenarios de aceptación**:
+
+1. **Dado** que nadie ha entrado, **cuando** se intenta abrir la agenda, **entonces** se pide la clave
+   y no se muestra ningún dato.
+2. **Dado** la pantalla de acceso, **cuando** se introduce una clave incorrecta, **entonces** se
+   deniega el acceso con un mensaje claro que no revela datos de ninguna clínica.
+3. **Dado** la pantalla de acceso, **cuando** se introduce la clave de Clínica Eleva, **entonces** se
+   abre la agenda de esa clínica.
+
+---
+
+### Historia 5 - Disponer de una clínica de demostración (Prioridad: P2)
+
+El equipo carga los datos de Clínica Eleva para enseñar y comprobar el producto con una historia
+realista que siempre es la misma.
+
+**Por qué esta prioridad**: aporta los profesionales, servicios y pacientes con los que trabaja esta
+versión y hace reproducibles las cifras (constitución, principio V).
+
+**Prueba independiente**: cargar los datos dos veces desde cero con la misma fecha de referencia y
+comparar el resultado completo.
+
+**Escenarios de aceptación**:
+
+1. **Dado** un producto sin datos, **cuando** se carga la demostración, **entonces** existen Clínica
+   Eleva, sus 3 profesionales, sus 4 servicios, 40 pacientes y las citas descritas en FR-023 y FR-024.
+2. **Dado** dos cargas desde cero con la misma semilla y la misma fecha de referencia, **cuando** se
+   comparan, **entonces** todos sus datos son idénticos.
+3. **Dado** los datos de demostración, **cuando** se revisan las citas reservadas o completadas de
+   cada profesional, **entonces** ninguna se solapa con otra.
+
+### Casos límite
+
+- **Solape por cualquier lado**: se rechaza una cita que empieza dentro de otra, termina dentro de
+  otra, la contiene, está contenida en ella o coincide exactamente.
+- **Hueco demasiado corto**: si el servicio dura más que el hueco elegido y pisa la cita siguiente, se
+  rechaza como cualquier otro solape.
+- **La agenda ha cambiado mientras se rellenaba el alta**: decide la situación en el momento de
+  registrar, no la que se veía en pantalla.
+- **Doble pulsación al registrar**: no se crean dos citas.
+- **Cancelar y reservar a la vez**: la reserva solo prospera si el hueco ya está libre; nunca quedan
+  dos citas ocupándolo.
+- **Dos cambios de estado simultáneos sobre la misma cita**: solo se aplica uno; el otro recibe el
+  aviso de que la cita ya no está reservada.
+- **Hora pasada entre abrir y registrar el alta**: se rechaza según RN2.
+- **Cita reservada que ya terminó y nadie ha cerrado**: sigue reservada hasta que recepción la marque;
+  nunca cambia sola.
+- **Cambio de hora de marzo y octubre**: la agenda muestra la hora oficial de la clínica y la duración
+  real de cada cita se mantiene.
+- **Cambio de profesional durante el alta**: si el servicio elegido no es de la especialidad del nuevo
+  profesional, hay que elegir otro.
+- **Cita rechazada tras crear una ficha nueva**: la ficha se conserva y sigue elegida para el siguiente
+  intento.
+- **Pacientes con el mismo nombre**: el teléfono permite distinguirlos al elegirlos.
+
+## Requisitos *(obligatorio)*
+
+### Reglas de negocio
+
+- **RN1 (capital)**: NO DEBE poder crearse una cita que se solape con otra reservada o completada del
+  mismo profesional, tampoco si las reservas llegan a la vez: como máximo, una queda registrada. Dos
+  citas se solapan si comparten algún instante; que una empiece justo cuando acaba la otra no es
+  solape. Las citas canceladas y no asistidas no ocupan tiempo.
+- **RN2**: NO DEBE poder crearse una cita cuyo inicio sea anterior al momento de registrarla.
+- **RN3**: el fin de una cita DEBE ser siempre su inicio más la duración del servicio.
+- **RN4**: toda cita nace reservada y solo puede pasar de reservada a completada, cancelada o no
+  asistida. Estos tres estados son definitivos.
+- **RN5**: «no asistida» significa exclusivamente que el paciente no se presentó a una cita que seguía
+  reservada. No se usa para cancelaciones, ni siquiera las de última hora.
+- **RN6**: cada servicio pertenece a una especialidad, y un profesional solo puede tener citas de
+  servicios de la suya.
+- **RN7**: el horario de atención es de lunes a viernes, de 9:00 a 20:00, igual para todos los
+  profesionales. Toda cita DEBE empezar y terminar dentro de él; puede terminar justo a las 20:00.
+
+### Requisitos funcionales
+
+**Alta de citas**
+
+- **FR-001**: Recepción DEBE poder crear una cita eligiendo un profesional, un servicio, un paciente,
+  un día y una hora de inicio, todos obligatorios.
+- **FR-002**: El sistema DEBE calcular el fin según RN3 y mostrarlo antes de registrar la cita, junto a
+  la duración y el precio del servicio. Recepción no introduce el fin.
+- **FR-003**: El sistema DEBE aplicar RN1, RN2, RN6 y RN7 en el momento de registrar la cita, sea cual sea la
+  información que se viera en pantalla.
+- **FR-004**: Si la cita se rechaza, el sistema DEBE explicar el motivo sin jerga técnica y conservar
+  los datos introducidos.
+- **FR-005**: Recepción DEBE poder localizar una ficha de paciente por su nombre o su teléfono.
+- **FR-006**: Durante el alta de cita, recepción DEBE poder elegir un paciente existente o crear la ficha
+  de uno nuevo con nombre, teléfono y email, sin perder los datos ya introducidos. El nombre y el
+  teléfono son obligatorios; el email es opcional, pero si se indica DEBE tener un formato válido.
+- **FR-007**: El alta DEBE ofrecer solo los servicios de la especialidad del profesional elegido, y el
+  sistema DEBE aplicar RN6 al registrar la cita.
+
+**Agenda del día**
+
+- **FR-008**: Recepción DEBE poder ver la agenda de un profesional en un día concreto y cambiar de
+  profesional y de día, tanto hacia el pasado como hacia el futuro. Al entrar se muestra el día de hoy.
+- **FR-009**: La agenda DEBE mostrar, en orden cronológico, cada cita con inicio, fin, paciente,
+  servicio y estado.
+- **FR-010**: La agenda DEBE mostrar los huecos libres con su inicio y su fin, y distinguirlos de los
+  ocupados sin depender solo del color.
+- **FR-011**: Los huecos libres DEBEN calcularse dentro del horario de atención de RN7. Los sábados y
+  domingos la agenda DEBE indicar que la clínica está cerrada y no ofrecer huecos.
+- **FR-012**: Las citas canceladas y no asistidas DEBEN seguir visibles en su día, diferenciadas y sin
+  ocupar tiempo.
+- **FR-013**: Recepción DEBE poder iniciar el alta desde un hueco libre que no haya pasado, con
+  profesional, día y hora de inicio ya rellenos y modificables.
+- **FR-014**: Tras crear una cita o cambiar su estado, la agenda DEBE reflejarlo sin que recepción
+  tenga que hacer nada más.
+
+**Estados**
+
+- **FR-015**: Recepción DEBE poder cancelar cualquier cita reservada.
+- **FR-016**: Recepción DEBE poder marcar una cita reservada como completada o no asistida solo a
+  partir de su hora de inicio.
+- **FR-017**: El sistema DEBE rechazar todo cambio de estado no permitido por RN4 y pedir confirmación
+  antes de aplicar uno permitido, porque es definitivo.
+
+**Acceso y datos de la clínica**
+
+- **FR-018**: El sistema DEBE exigir la clave de la clínica para ver o modificar cualquier dato, y no
+  mostrar ninguno sin ella.
+- **FR-019**: Quien entra con la clave de una clínica DEBE ver y modificar solo los datos de esa
+  clínica. Una cita solo puede unir profesional, servicio y paciente de la misma clínica.
+
+**Presentación**
+
+- **FR-020**: Las fechas DEBEN mostrarse con día de la semana, día, mes en letra y año, y las horas en
+  formato de 24 horas (por ejemplo, «martes, 22 de diciembre de 2026, 16:30»). Los precios DEBEN
+  mostrarse en euros con dos decimales (por ejemplo, «40,00 €»).
+- **FR-021**: La interfaz DEBE ser moderna, limpia y utilizable tanto en un portátil como en un móvil,
+  sin perder funciones ni exigir desplazamiento horizontal; con textos y controles de contraste y
+  tamaño accesibles (nivel AA de WCAG 2.2); y en español de España.
+
+**Datos de demostración**
+
+- **FR-022**: El sistema DEBE poder cargar Clínica Eleva con estos profesionales y servicios, además
+  de 40 pacientes ficticios con nombre, teléfono y email:
+
+  | Profesional | Especialidad |
+  |-------------|--------------|
+  | María | Fisioterapia |
+  | Jorge | Fisioterapia |
+  | Lucía | Nutrición |
+
+  | Servicio | Especialidad | Duración | Precio |
+  |----------|--------------|----------|--------|
+  | Sesión de fisioterapia | Fisioterapia | 45 min | 40,00 € |
+  | Primera visita de fisioterapia | Fisioterapia | 60 min | 50,00 € |
+  | Consulta de nutrición | Nutrición | 30 min | 35,00 € |
+  | Primera visita de nutrición | Nutrición | 45 min | 45,00 € |
+
+- **FR-023**: La demostración DEBE incluir las 8 semanas anteriores a la fecha de referencia, con todas
+  sus citas cerradas: entre el 9 % y el 11 % no asistidas, entre el 7 % y el 9 % canceladas y el resto
+  completadas.
+- **FR-024**: La demostración DEBE incluir citas reservadas en las 2 semanas que empiezan en la fecha
+  de referencia, dejando también huecos libres.
+- **FR-025**: La misma semilla con la misma fecha de referencia DEBE producir exactamente los mismos
+  datos. Estos DEBEN cumplir todas las reglas, salvo RN2, que no se aplica a la historia de
+  demostración.
+
+### Entidades principales
+
+- **Clínica**: consulta que usa CitaClara. Tiene nombre y clave de panel. Agrupa a sus profesionales,
+  servicios, pacientes y citas.
+- **Profesional**: persona que atiende. Tiene nombre y especialidad. Pertenece a una clínica.
+- **Servicio**: lo que se presta en una cita. Tiene nombre, especialidad, duración en minutos y precio
+  en euros. Pertenece a una clínica.
+- **Paciente**: ficha de la persona atendida. Tiene nombre, teléfono y email. Pertenece a una clínica y
+  no tiene acceso al producto.
+- **Cita**: une un profesional, un servicio y un paciente. Tiene inicio, fin y estado: reservada,
+  completada, cancelada o no asistida.
+
+## Criterios de éxito *(obligatorio)*
+
+### Resultados medibles
+
+- **SC-001**: En 100 rondas de 10 reservas simultáneas del mismo hueco libre, cada ronda termina con
+  exactamente una cita registrada y 9 rechazos comprensibles.
+- **SC-002**: En cualquier momento, incluidos los datos de demostración, hay cero solapes entre citas
+  reservadas o completadas de un mismo profesional.
+- **SC-003**: Una persona de recepción sin formación previa registra una cita de un paciente existente
+  en menos de 1 minuto, al primer intento.
+- **SC-004**: Al menos 9 de cada 10 personas que ven la agenda por primera vez identifican en menos de
+  10 segundos el siguiente hueco libre de un profesional.
+- **SC-005**: La agenda de un día aparece en menos de 2 segundos con los datos de demostración
+  completos.
+- **SC-006**: Todas las tareas de las historias 1 a 4 se pueden completar en una pantalla de portátil
+  (1366 px de ancho) y en una de móvil (360 px de ancho).
+- **SC-007**: Dos cargas de la demostración con la misma semilla y fecha de referencia presentan cero
+  diferencias.
+- **SC-008**: Sin la clave correcta, cero datos de la clínica quedan accesibles.
+
+## Supuestos
+
+- **Acceso simplificado (deuda consciente)**: una sola clave compartida por clínica, sin usuarios
+  individuales, permisos, recuperación de clave ni registro de quién hizo cada cambio. Debe revisarse
+  en una spec propia antes de ampliar el acceso.
+- **Catálogo sin gestión**: profesionales y servicios proceden de los datos cargados; la 001 no ofrece
+  pantallas para crearlos, editarlos ni borrarlos.
+- **Fichas de paciente**: la 001 solo permite crearlas durante el alta de cita; no permite editarlas ni
+  borrarlas. Varias fichas pueden compartir teléfono, por ejemplo en una familia.
+- **Horario fijo**: el horario de RN7 no se puede modificar en la 001 y no contempla festivos,
+  vacaciones ni pausas.
+- **Citas sin edición**: para cambiar la hora, el servicio o el profesional se cancela la cita y se
+  crea otra.
+- **Estados definitivos**: un error al marcar no se puede deshacer en la 001; de ahí la confirmación.
+- **Solape de pacientes**: RN1 protege al profesional. La 001 no impide que un mismo paciente tenga
+  citas simultáneas con profesionales distintos.
+- **Hora oficial**: todas las clínicas usan la hora peninsular española.
+- **Fecha de referencia de la demostración**: por defecto es el día de la carga y puede fijarse para
+  reproducir una historia concreta. Las citas de ese día se cargan reservadas, aunque su hora haya
+  pasado.
+- **Cifras aproximadas de la petición**: «~40 pacientes» se fija en 40; «~10 %» y «~8 %» se fijan con
+  un margen de ±1 punto sobre el total de citas de las 8 semanas.
+
+## Fuera de alcance
+
+Van en specs propias: cualquier acceso del paciente, recordatorios, analítica y pagos online.
