@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation";
+import { AgendaDia } from "@/components/agenda/agenda-dia";
+import { NavegacionAgenda } from "@/components/agenda/navegacion-agenda";
 import { Cabecera } from "@/components/cabecera";
 import { enMadrid, esFechaValida } from "@/dominio/tiempo";
+import { obtenerAgenda } from "@/servidor/agenda";
 import { obtenerCatalogo } from "@/servidor/catalogo";
 import { exigirAcceso } from "@/servidor/sesion";
 
-// Provisional: las citas y los huecos llegan con la historia 2 (T044).
-export default async function Agenda({ searchParams }: PageProps<"/agenda">) {
+export default async function PaginaAgenda({ searchParams }: PageProps<"/agenda">) {
   const { contexto } = await exigirAcceso();
   const catalogo = await obtenerCatalogo(contexto);
   if (!catalogo.ok) redirect("/entrar");
@@ -17,16 +19,33 @@ export default async function Agenda({ searchParams }: PageProps<"/agenda">) {
       : enMadrid(contexto.reloj()).fecha;
   const { profesionales } = catalogo;
   const profesional = profesionales.find((p) => p.id === pedido.profesional) ?? profesionales[0];
+  if (!profesional) {
+    return (
+      <>
+        <Cabecera />
+        <main className="mx-auto w-full max-w-6xl px-4 py-8">
+          <p className="text-muted-foreground">Esta clínica todavía no tiene profesionales.</p>
+        </main>
+      </>
+    );
+  }
+
+  const resultado = await obtenerAgenda(contexto, profesional.id, fecha);
+  if (!resultado.ok) redirect("/entrar");
 
   return (
     <>
-      <Cabecera agenda={profesional && { profesional: profesional.nombre, fecha }} />
-      <main className="mx-auto w-full max-w-6xl px-4 py-8">
-        <p className="text-muted-foreground">
-          {profesional
-            ? "Aquí se verán las citas y los huecos del día."
-            : "Esta clínica todavía no tiene profesionales."}
-        </p>
+      <Cabecera agenda={{ profesional: profesional.nombre, fecha }} />
+      <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
+        <div className="lg:sticky lg:top-24">
+          <NavegacionAgenda
+            profesionales={profesionales}
+            profesionalId={profesional.id}
+            fecha={fecha}
+          />
+        </div>
+        {/* Con otra clave, cada día y profesional aparece con su transición. */}
+        <AgendaDia key={`${profesional.id} ${fecha}`} agenda={resultado.agenda} />
       </main>
     </>
   );

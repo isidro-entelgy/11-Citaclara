@@ -109,18 +109,18 @@ desde `/citas/nueva` e intentar otras que la pisen, una a una y a la vez.
 
 ### Pruebas de la historia 2
 
-- [ ] T036 [P] [US2] Escribir los tests de huecos, día vacío, fin de semana, estados que no ocupan y hora propuesta, incluido el caso de las 12:07, `[H2-E1] [H2-E2] [H2-E4] [H2-E5] [H2-E6]` en `tests/unidad/huecos.test.ts`
-- [ ] T037 [P] [US2] Escribir los tests de orden, límites del día en Madrid, citas que no ocupan tiempo y separación entre clínicas `[FR-008] [FR-009] [FR-012] [FR-019]` en `tests/integracion/agenda.test.ts`
-- [ ] T038 [P] [US2] Escribir el recorrido por profesionales y días, alta desde un hueco, actualización posterior y clínica cerrada en ambos tamaños `[H2-E1]` a `[H2-E6]` y `[FR-014]`, y comprobar con el reloj del navegador que un hueco deja de ser reservable al pasar su hora `[FR-027]`, en `tests/e2e/agenda.spec.ts`
+- [X] T036 [P] [US2] Escribir los tests de huecos, día vacío, fin de semana, estados que no ocupan y hora propuesta, incluido el caso de las 12:07, `[H2-E1] [H2-E2] [H2-E4] [H2-E5] [H2-E6]` en `tests/unidad/huecos.test.ts`
+- [X] T037 [P] [US2] Escribir los tests de orden, límites del día en Madrid, citas que no ocupan tiempo y separación entre clínicas `[FR-008] [FR-009] [FR-012] [FR-019]` en `tests/integracion/agenda.test.ts`
+- [X] T038 [P] [US2] Escribir el recorrido por profesionales y días, alta desde un hueco, actualización posterior y clínica cerrada en ambos tamaños `[H2-E1]` a `[H2-E6]` y `[FR-014]`, y comprobar con el reloj del navegador que un hueco deja de ser reservable al pasar su hora `[FR-027]`, en `tests/e2e/agenda.spec.ts`
 
 ### Implementación de la historia 2
 
-- [ ] T039 [P] [US2] Implementar huecos libres, siguiente hueco y hora propuesta en `src/dominio/huecos.ts`
-- [ ] T040 [US2] Implementar `obtenerAgenda` en `src/servidor/agenda.ts`
-- [ ] T041 [P] [US2] Crear el selector de profesional, fecha, día anterior, día siguiente y «Hoy» en `src/components/agenda/navegacion-agenda.tsx`
-- [ ] T042 [P] [US2] Crear la tarjeta de cita con texto e icono de estado en `src/components/agenda/tarjeta-cita.tsx` y la de hueco con «Reservar» en `src/components/agenda/tarjeta-hueco.tsx`
-- [ ] T043 [US2] Componer la columna del día, la sección «No ocupan tiempo» y el aviso de clínica cerrada, y ajustar los huecos reservables a la hora actual cada minuto y al recuperar la pestaña `[FR-027]`, en `src/components/agenda/agenda-dia.tsx`
-- [ ] T044 [US2] Sustituir la agenda provisional por la definitiva, con panel lateral a 1366 px y una columna a 360 px, en `src/app/agenda/page.tsx`
+- [X] T039 [P] [US2] Implementar huecos libres, siguiente hueco y hora propuesta en `src/dominio/huecos.ts`
+- [X] T040 [US2] Implementar `obtenerAgenda` en `src/servidor/agenda.ts`
+- [X] T041 [P] [US2] Crear el selector de profesional, fecha, día anterior, día siguiente y «Hoy» en `src/components/agenda/navegacion-agenda.tsx`
+- [X] T042 [P] [US2] Crear la tarjeta de cita con texto e icono de estado en `src/components/agenda/tarjeta-cita.tsx` y la de hueco con «Reservar» en `src/components/agenda/tarjeta-hueco.tsx`
+- [X] T043 [US2] Componer la columna del día, la sección «No ocupan tiempo» y el aviso de clínica cerrada, y ajustar los huecos reservables a la hora actual cada minuto y al recuperar la pestaña `[FR-027]`, en `src/components/agenda/agenda-dia.tsx`
+- [X] T044 [US2] Sustituir la agenda provisional por la definitiva, con panel lateral a 1366 px y una columna a 360 px, en `src/app/agenda/page.tsx`
 
 **Control**: las historias 1 y 2 funcionan juntas y por separado.
 

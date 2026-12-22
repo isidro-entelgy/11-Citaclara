@@ -4,9 +4,8 @@ import { revisarCita } from "../dominio/reglas-cita.ts";
 import { esFechaValida, esHoraValida } from "../dominio/tiempo.ts";
 import type { Campo, Cita, Resultado, Servicio } from "../dominio/tipos.ts";
 import { type Contexto, verificarAcceso } from "./acceso.ts";
+import { esIdentificador } from "./identificador.ts";
 import { conTurno } from "./turno.ts";
-
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 /** `fecha` es AAAA-MM-DD y `hora` es HH:MM, ambas en hora de Madrid. */
 export type DatosDeCita = {
@@ -46,7 +45,7 @@ export async function crearCita(
 
   const { clinicaId } = acceso;
   const { profesionalId, servicioId, pacienteId, fecha, hora } = datos;
-  if (![profesionalId, servicioId, pacienteId].every((id) => UUID.test(id))) {
+  if (![profesionalId, servicioId, pacienteId].every(esIdentificador)) {
     return rechazar("no_encontrado");
   }
 

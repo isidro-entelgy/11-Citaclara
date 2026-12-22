@@ -17,6 +17,10 @@ export function enMadrid(instante: Date): { fecha: string; hora: string } {
   };
 }
 
+export function sumarDias(fecha: string, dias: number): string {
+  return Temporal.PlainDate.from(fecha).add({ days: dias }).toString();
+}
+
 /** Primer instante del día y primero del siguiente: el intervalo excluye `hasta`. */
 export function limitesDelDia(fecha: string): { desde: Date; hasta: Date } {
   const dia = Temporal.PlainDate.from(fecha);
@@ -24,8 +28,12 @@ export function limitesDelDia(fecha: string): { desde: Date; hasta: Date } {
   return { desde: comienzo(dia), hasta: comienzo(dia.add({ days: 1 })) };
 }
 
+/**
+ * Una fecha real entre los años 1000 y 2999. Al escribir «2027» en un campo de fecha, el navegador
+ * pasa por los años 2, 20 y 202: no deben tomarse por fechas elegidas.
+ */
 export function esFechaValida(texto: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false;
+  if (!/^[12]\d{3}-\d{2}-\d{2}$/.test(texto)) return false;
   try {
     Temporal.PlainDate.from(texto);
     return true;

@@ -6,17 +6,32 @@ import type { Profesional, Rechazo, Servicio } from "./tipos.ts";
 // RN7 y RN8, en minutos desde la medianoche de Madrid.
 const APERTURA = 9 * 60;
 const CIERRE = 20 * 60;
-const INTERVALO = 15;
+export const INTERVALO = 15;
 
 const minutosDe = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5));
 const dosCifras = (n: number) => String(n).padStart(2, "0");
 
+const comoHora = (minutos: number) =>
+  `${dosCifras(Math.floor(minutos / 60))}:${dosCifras(minutos % 60)}`;
+
+/** RN7: sábados y domingos. */
+export function estaCerrada(fecha: string): boolean {
+  return Temporal.PlainDate.from(fecha).dayOfWeek > 5;
+}
+
+/** RN7: apertura y cierre de un día en que se atiende. */
+export function horarioDelDia(fecha: string): { inicio: Date; fin: Date } {
+  return {
+    inicio: instanteEnMadrid(fecha, comoHora(APERTURA)),
+    fin: instanteEnMadrid(fecha, comoHora(CIERRE)),
+  };
+}
+
 /** Horas (HH:MM) que se ofrecen en el alta: los cuartos de hora con la clínica abierta. */
 export function horasDeInicio(): string[] {
-  return Array.from({ length: (CIERRE - APERTURA) / INTERVALO }, (_, i) => {
-    const minutos = APERTURA + i * INTERVALO;
-    return `${dosCifras(Math.floor(minutos / 60))}:${dosCifras(minutos % 60)}`;
-  });
+  return Array.from({ length: (CIERRE - APERTURA) / INTERVALO }, (_, i) =>
+    comoHora(APERTURA + i * INTERVALO),
+  );
 }
 
 /** RN6 */
@@ -47,7 +62,7 @@ export function revisarCita(cita: {
 
   const minutos = minutosDe(hora);
   if (minutos % INTERVALO !== 0) return rechazar("inicio_no_permitido");
-  if (Temporal.PlainDate.from(fecha).dayOfWeek > 5) return rechazar("clinica_cerrada");
+  if (estaCerrada(fecha)) return rechazar("clinica_cerrada");
   if (minutos < APERTURA || minutos + servicio.duracionMin > CIERRE) {
     return rechazar("fuera_de_horario");
   }

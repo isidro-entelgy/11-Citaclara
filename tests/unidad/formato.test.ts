@@ -10,6 +10,7 @@ import {
   esFechaValida,
   instanteEnMadrid,
   limitesDelDia,
+  sumarDias,
 } from "../../src/dominio/tiempo.ts";
 
 const MINUTO = 60_000;
@@ -81,5 +82,16 @@ describe("[FR-020] hora de Madrid", () => {
     for (const texto of ["2026-02-29", "2026-13-01", "22-12-2026", "2026-12-22T10:00", "", "hoy"]) {
       expect(esFechaValida(texto), texto).toBe(false);
     }
+    // Lo que contiene un campo de fecha mientras se escribe el año.
+    for (const texto of ["0002-12-22", "0020-12-22", "0202-12-22"]) {
+      expect(esFechaValida(texto), texto).toBe(false);
+    }
+  });
+
+  test("[FR-008] pasa al día anterior y al siguiente, también al cambiar de mes o de hora", () => {
+    expect(sumarDias("2026-12-31", 1)).toBe("2027-01-01");
+    expect(sumarDias("2028-03-01", -1)).toBe("2028-02-29");
+    expect(sumarDias("2026-03-29", 1)).toBe("2026-03-30");
+    expect(sumarDias("2026-10-25", 1)).toBe("2026-10-26");
   });
 });
