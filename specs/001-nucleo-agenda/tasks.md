@@ -179,15 +179,15 @@ desde la fase 2; aquí se añaden la entrada, la salida y la caducidad visible.
 
 ### Pruebas de la historia 5
 
-- [ ] T056 [P] [US5] Escribir los tests del generador: catálogo exacto, 40 pacientes, periodos, porcentajes, citas por profesional y día, hueco diario mínimo de 60 minutos, reglas cumplidas y varias fechas de referencia, incluido un fin de semana y un cambio de hora, `[FR-022]` a `[FR-025]` en `tests/unidad/generador-demo.test.ts`
-- [ ] T057 [P] [US5] Escribir los tests de dos cargas idénticas, recarga tras añadir y completar citas, choque con una cita añadida, fecha y semilla conservadas, fallo sin cambios parciales y otra clínica intacta `[H5-E1]` a `[H5-E4]`, `[FR-026]`, `[SC-002]` y `[SC-007]` en `tests/integracion/carga-demo.test.ts`, usando bases temporales propias
+- [X] T056 [P] [US5] Escribir los tests del generador: catálogo exacto, 40 pacientes, periodos, porcentajes, citas por profesional y día, hueco diario mínimo de 60 minutos, reglas cumplidas y varias fechas de referencia, incluido un fin de semana y un cambio de hora, `[FR-022]` a `[FR-025]` en `tests/unidad/generador-demo.test.ts`
+- [X] T057 [P] [US5] Escribir los tests de dos cargas idénticas, recarga tras añadir y completar citas, choque con una cita añadida, fecha y semilla conservadas, fallo sin cambios parciales y otra clínica intacta `[H5-E1]` a `[H5-E4]`, `[FR-026]`, `[SC-002]` y `[SC-007]` en `tests/integracion/carga-demo.test.ts`, usando bases temporales propias
 
 ### Implementación de la historia 5
 
-- [ ] T058 [P] [US5] Definir profesionales, servicios y nombres ficticios en `src/demo/catalogo.ts`
-- [ ] T059 [US5] Implementar el generador determinista, con identificadores estables y estados por cupos según D8 de research.md, y los volúmenes de FR-023 y FR-024, en `src/demo/generador.ts`
-- [ ] T060 [US5] Implementar la carga transaccional, que bloquea a los profesionales por orden de `id`, en `src/demo/cargar.ts`, respetando data-model.md `clinica.demo_semilla` y data-model.md `clinica.demo_fecha_referencia`
-- [ ] T061 [US5] Crear el comando con las opciones, validaciones, resumen y códigos de salida de [contracts/carga-demo.md](./contracts/carga-demo.md) en `scripts/demo.ts`
+- [X] T058 [P] [US5] Definir profesionales, servicios y nombres ficticios en `src/demo/catalogo.ts`
+- [X] T059 [US5] Implementar el generador determinista, con identificadores estables y estados por cupos según D8 de research.md, y los volúmenes de FR-023 y FR-024, en `src/demo/generador.ts`
+- [X] T060 [US5] Implementar la carga transaccional, que bloquea a los profesionales por orden de `id`, en `src/demo/cargar.ts`, respetando data-model.md `clinica.demo_semilla` y data-model.md `clinica.demo_fecha_referencia`
+- [X] T061 [US5] Crear el comando con las opciones, validaciones, resumen y códigos de salida de [contracts/carga-demo.md](./contracts/carga-demo.md) en `scripts/demo.ts`
 
 **Control**: la carga se puede repetir sin diferencias ni duplicados.
 
