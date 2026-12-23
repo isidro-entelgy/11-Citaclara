@@ -197,13 +197,13 @@ desde la fase 2; aquí se añaden la entrada, la salida y la caducidad visible.
 
 **Objetivo**: comprobar el conjunto y los criterios de éxito.
 
-- [ ] T062 [P] Probar todas las rutas y acciones sin acceso, con acceso caducado, tras salir y con datos de otra clínica `[SC-008] [FR-019]` en `tests/integracion/proteccion.test.ts` y `tests/e2e/proteccion.spec.ts`
-- [ ] T063 [P] Probar con axe, teclado, foco visible, ausencia de desplazamiento horizontal y tamaño de controles todas las pantallas y diálogos a 1366 y 360 px `[FR-021] [SC-006]` en `tests/e2e/accesibilidad.spec.ts`
-- [ ] T064 [P] Medir la agenda en menos de 2 segundos con la demostración completa `[SC-005]` en `tests/e2e/rendimiento.spec.ts`
-- [ ] T065 [P] Escribir en español la puesta en marcha y enlazar la guía de validación en `README.md`
-- [ ] T066 Revisar las pantallas frente a contracts/pantallas.md con capturas en ambos tamaños y corregir las diferencias en `src/app/globals.css` y `src/components/`
-- [ ] T067 Comprobar que cada RN, FR y escenario relevante de `specs/001-nucleo-agenda/spec.md` aparece en algún test de `tests/`, y añadir los que falten
-- [ ] T068 Ejecutar `npm run verificar`, `npm test`, `npm run test:e2e` y los nueve pasos manuales, y anotar resultados y fecha en `specs/001-nucleo-agenda/quickstart.md`
+- [X] T062 [P] Probar todas las rutas y acciones sin acceso, con acceso caducado, tras salir y con datos de otra clínica `[SC-008] [FR-019]` en `tests/integracion/proteccion.test.ts` y `tests/e2e/proteccion.spec.ts`
+- [X] T063 [P] Probar con axe, teclado, foco visible, ausencia de desplazamiento horizontal y tamaño de controles todas las pantallas y diálogos a 1366 y 360 px `[FR-021] [SC-006]` en `tests/e2e/accesibilidad.spec.ts`
+- [X] T064 [P] Medir la agenda en menos de 2 segundos con la demostración completa `[SC-005]` en `tests/e2e/rendimiento.spec.ts`
+- [X] T065 [P] Escribir en español la puesta en marcha y enlazar la guía de validación en `README.md`
+- [X] T066 Revisar las pantallas frente a contracts/pantallas.md con capturas en ambos tamaños y corregir las diferencias en `src/app/globals.css` y `src/components/`
+- [X] T067 Comprobar que cada RN, FR y escenario relevante de `specs/001-nucleo-agenda/spec.md` aparece en algún test de `tests/`, y añadir los que falten
+- [X] T068 Ejecutar `npm run verificar`, `npm test`, `npm run test:e2e` y los nueve pasos manuales, y anotar resultados y fecha en `specs/001-nucleo-agenda/quickstart.md`
 - [ ] T069 Realizar con personas de recepción las pruebas de SC-003 y SC-004 y anotar el resultado real en `specs/001-nucleo-agenda/quickstart.md`. Un agente no puede darlas por superadas
 
 ---

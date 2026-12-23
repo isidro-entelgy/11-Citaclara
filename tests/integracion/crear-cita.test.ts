@@ -97,6 +97,7 @@ test("[H1-E6] [RN2] a las 12:00 no se puede reservar para las 11:30 de hoy", asy
   expect(await reservar("11:30", { fecha: HOY })).toMatchObject({
     ok: false,
     motivo: "hora_pasada",
+    mensaje: "Esa hora ya ha pasado. Elige otra.",
   });
   expect(await reservar("12:00", { fecha: HOY })).toMatchObject({ ok: true });
 });
@@ -124,7 +125,11 @@ test("[RN2] la hora se comprueba al obtener el turno, no al pedirlo", async () =
 });
 
 test("[H1-E7] [RN7] a las 19:30 terminaría fuera de horario y a las 19:15 no", async () => {
-  expect(await reservar("19:30")).toMatchObject({ ok: false, motivo: "fuera_de_horario" });
+  expect(await reservar("19:30")).toEqual({
+    ok: false,
+    motivo: "fuera_de_horario",
+    mensaje: "La cita debe empezar y terminar entre las 9:00 y las 20:00.",
+  });
   expect(await reservar("19:15")).toMatchObject({ ok: true, cita: { fin: a("20:00") } });
 });
 
@@ -132,6 +137,7 @@ test("[RN7] no se reserva en fin de semana", async () => {
   expect(await reservar("10:00", { fecha: "2027-01-16" })).toMatchObject({
     ok: false,
     motivo: "clinica_cerrada",
+    mensaje: "La clínica cierra los sábados y domingos.",
   });
 });
 
@@ -151,7 +157,11 @@ test("[H1-E9] [RN6] [FR-007] María solo ofrece servicios de fisioterapia", asyn
 });
 
 test("[H1-E10] [RN8] no se puede empezar a las 10:07", async () => {
-  expect(await reservar("10:07")).toMatchObject({ ok: false, motivo: "inicio_no_permitido" });
+  expect(await reservar("10:07")).toEqual({
+    ok: false,
+    motivo: "inicio_no_permitido",
+    mensaje: "Las citas empiezan cada 15 minutos: en punto, y cuarto, y media o menos cuarto.",
+  });
   expect(await contarCitas()).toBe(0);
 });
 
@@ -198,17 +208,18 @@ test("[FR-019] los datos de otra clínica se tratan como inexistentes", async ()
 });
 
 test.each([
-  ["profesional", { profesionalId: "" }],
-  ["servicio", { servicioId: "" }],
-  ["paciente", { pacienteId: "" }],
-  ["fecha", { fecha: "" }],
-  ["fecha", { fecha: "2027-02-30" }],
-  ["hora", { hora: "" }],
-  ["hora", { hora: "25:00" }],
-])("[FR-001] todos los datos son obligatorios y válidos: %s", async (campo, cambios) => {
-  expect(await reservar("10:00", cambios)).toMatchObject({
+  ["profesional", { profesionalId: "" }, "Elige un profesional."],
+  ["servicio", { servicioId: "" }, "Elige un servicio."],
+  ["paciente", { pacienteId: "" }, "Elige un paciente."],
+  ["fecha", { fecha: "" }, "Elige el día de la cita."],
+  ["fecha", { fecha: "2027-02-30" }, "Elige el día de la cita."],
+  ["hora", { hora: "" }, "Elige la hora de la cita."],
+  ["hora", { hora: "25:00" }, "Elige la hora de la cita."],
+])("[FR-001] todos los datos son obligatorios y válidos: %s", async (campo, cambios, mensaje) => {
+  expect(await reservar("10:00", cambios)).toEqual({
     ok: false,
     motivo: "datos_no_validos",
+    mensaje,
     campo,
   });
 });

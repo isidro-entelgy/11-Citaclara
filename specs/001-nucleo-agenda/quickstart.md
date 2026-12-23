@@ -2,8 +2,6 @@
 
 **Plan**: [plan.md](./plan.md) | **Spec**: [spec.md](./spec.md)
 
-Los comandos estarán disponibles cuando se implemente la feature.
-
 ## Requisitos
 
 - Node.js 24 LTS y npm
@@ -63,3 +61,22 @@ regla o el escenario que comprueba, por ejemplo `[RN1]` o `[H1-E5]`.
 | SC-008 | Todas las rutas y acciones sin acceso, con acceso caducado y tras salir |
 
 Las operaciones y sus mensajes están en [contracts/acciones.md](./contracts/acciones.md).
+
+## Resultados
+
+### 23 de diciembre de 2026
+
+En un equipo de desarrollo con Windows 11, Node.js 24.10.0 y PostgreSQL 18.7.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run verificar` | Correcto |
+| `npm test` | 238 pruebas correctas |
+| `npm run test:e2e` | 104 pruebas correctas |
+| Pasos manuales 1 a 9 | Correctos |
+
+- **Pasos manuales**: los hizo un agente con un navegador automatizado, sobre `npm run dev` y una base de datos
+  temporal con la demostración del 22 de diciembre de 2026. No sustituyen la revisión de una persona.
+- **SC-005**: la carga más lenta de la agenda tardó 627 ms a 1366 px y 288 ms a 360 px, con 10 mediciones en
+  cada tamaño sobre los días con más citas.
+- **SC-003 y SC-004**: pendientes. Falta la prueba con personas de recepción (T069).

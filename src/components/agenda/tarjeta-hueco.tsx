@@ -20,7 +20,7 @@ export function TarjetaHueco({ hueco, profesionalId, siguiente }: Props) {
     <article
       style={alturaPorDuracion(hueco)}
       className={cn(
-        "flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-lg border border-dashed border-input bg-card px-4 py-3",
+        "flex flex-wrap content-start items-start justify-between gap-x-4 gap-y-2 rounded-lg border border-dashed border-input bg-card px-4 py-3",
         siguiente && "border-2 border-primary",
       )}
     >

@@ -31,25 +31,31 @@ export function NavegacionAgenda({ profesionales, profesionalId, fecha }: Props)
           <Link
             href={direccion(profesionalId, sumarDias(fecha, -1))}
             prefetch={false}
-            className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+            className={cn(buttonVariants({ variant: "outline", className: "gap-1 px-2" }))}
           >
             <ChevronLeftIcon aria-hidden />
-            <span className="sr-only">Día anterior</span>
+            <span>
+              <span className="sr-only">Día </span>
+              <span className="capitalize">anterior</span>
+            </span>
           </Link>
           <Link
             href={direccion(profesionalId)}
             prefetch={false}
-            className={cn(buttonVariants({ variant: "outline", className: "flex-1" }))}
+            className={cn(buttonVariants({ variant: "outline", className: "flex-1 px-2" }))}
           >
             Hoy
           </Link>
           <Link
             href={direccion(profesionalId, sumarDias(fecha, 1))}
             prefetch={false}
-            className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+            className={cn(buttonVariants({ variant: "outline", className: "gap-1 px-2" }))}
           >
+            <span>
+              <span className="sr-only">Día </span>
+              <span className="capitalize">siguiente</span>
+            </span>
             <ChevronRightIcon aria-hidden />
-            <span className="sr-only">Día siguiente</span>
           </Link>
         </div>
         <CampoFecha profesionalId={profesionalId} fecha={fecha} />

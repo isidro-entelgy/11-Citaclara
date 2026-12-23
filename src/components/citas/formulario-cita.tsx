@@ -142,7 +142,7 @@ export function FormularioCita({ profesionales, servicios, inicial }: Props) {
         idAviso={error?.campo === "paciente" ? ID_AVISO : undefined}
       />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-start gap-6 sm:grid-cols-2">
         <div className="grid min-w-0 gap-2">
           <Label htmlFor="fecha">Día</Label>
           <Input

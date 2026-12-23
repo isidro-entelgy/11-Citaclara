@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -184,9 +185,9 @@ function FichaNueva({ alCrear, alCaducar }: PropsFicha) {
       <DialogTrigger render={<Button variant="outline" className="justify-self-start" />}>
         Nuevo paciente
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Nuevo paciente</DialogTitle>
+          <DialogTitle className="pr-0">Nuevo paciente</DialogTitle>
           <DialogDescription>El nombre y el teléfono son obligatorios.</DialogDescription>
         </DialogHeader>
         <form noValidate onSubmit={guardar} className="grid gap-4">
@@ -219,9 +220,12 @@ function FichaNueva({ alCrear, alCaducar }: PropsFicha) {
               <AlertDescription>{error.mensaje}</AlertDescription>
             </Alert>
           )}
-          <Button type="submit" disabled={guardando}>
-            {guardando ? "Guardando…" : "Guardar ficha"}
-          </Button>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <DialogClose render={<Button variant="outline" />}>Volver</DialogClose>
+            <Button type="submit" disabled={guardando}>
+              {guardando ? "Guardando…" : "Guardar ficha"}
+            </Button>
+          </div>
         </form>
       </DialogContent>
     </Dialog>

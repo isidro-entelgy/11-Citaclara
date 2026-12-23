@@ -36,8 +36,8 @@ export default async function PaginaAgenda({ searchParams }: PageProps<"/agenda"
   return (
     <>
       <Cabecera acceso={acceso} agenda={{ profesional: profesional.nombre, fecha }} />
-      <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
-        <div className="lg:sticky lg:top-24">
+      <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
+        <div className="lg:sticky lg:top-22">
           <NavegacionAgenda
             profesionales={profesionales}
             profesionalId={profesional.id}
