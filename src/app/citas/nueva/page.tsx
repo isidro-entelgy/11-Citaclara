@@ -7,7 +7,7 @@ import { obtenerCatalogo } from "@/servidor/catalogo";
 import { exigirAcceso } from "@/servidor/sesion";
 
 export default async function NuevaCita({ searchParams }: PageProps<"/citas/nueva">) {
-  const { contexto } = await exigirAcceso();
+  const { contexto, acceso } = await exigirAcceso();
   const catalogo = await obtenerCatalogo(contexto);
   if (!catalogo.ok) redirect("/entrar");
   const { profesionales, servicios } = catalogo;
@@ -22,7 +22,7 @@ export default async function NuevaCita({ searchParams }: PageProps<"/citas/nuev
 
   return (
     <>
-      <Cabecera />
+      <Cabecera acceso={acceso} />
       <main className="mx-auto w-full max-w-2xl px-4 py-8">
         <h1 className="mb-6 text-2xl font-semibold">Nueva cita</h1>
         <FormularioCita

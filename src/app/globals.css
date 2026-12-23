@@ -68,7 +68,7 @@
 
   html {
     /* La cabecera fija no debe tapar el elemento con foco. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 8rem;
   }
 
   body {

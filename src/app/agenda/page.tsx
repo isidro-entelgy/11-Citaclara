@@ -8,7 +8,7 @@ import { obtenerCatalogo } from "@/servidor/catalogo";
 import { exigirAcceso } from "@/servidor/sesion";
 
 export default async function PaginaAgenda({ searchParams }: PageProps<"/agenda">) {
-  const { contexto } = await exigirAcceso();
+  const { contexto, acceso } = await exigirAcceso();
   const catalogo = await obtenerCatalogo(contexto);
   if (!catalogo.ok) redirect("/entrar");
 
@@ -22,7 +22,7 @@ export default async function PaginaAgenda({ searchParams }: PageProps<"/agenda"
   if (!profesional) {
     return (
       <>
-        <Cabecera />
+        <Cabecera acceso={acceso} />
         <main className="mx-auto w-full max-w-6xl px-4 py-8">
           <p className="text-muted-foreground">Esta clínica todavía no tiene profesionales.</p>
         </main>
@@ -35,7 +35,7 @@ export default async function PaginaAgenda({ searchParams }: PageProps<"/agenda"
 
   return (
     <>
-      <Cabecera agenda={{ profesional: profesional.nombre, fecha }} />
+      <Cabecera acceso={acceso} agenda={{ profesional: profesional.nombre, fecha }} />
       <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
         <div className="lg:sticky lg:top-24">
           <NavegacionAgenda

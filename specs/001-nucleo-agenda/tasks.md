@@ -158,14 +158,14 @@ desde la fase 2; aquí se añaden la entrada, la salida y la caducidad visible.
 
 ### Pruebas de la historia 4
 
-- [ ] T051 [P] [US4] Escribir los tests de clave correcta e incorrecta, salida repetida y copia de la cookie inservible tras salir `[H4-E2] [H4-E3] [H4-E4]` en `tests/integracion/entrar-salir.test.ts`
-- [ ] T052 [P] [US4] Escribir el recorrido de entrada, error, salida, caducidad con la página abierta y vuelta atrás del navegador en ambos tamaños `[H4-E1]` a `[H4-E4]` en `tests/e2e/acceso.spec.ts`
+- [X] T051 [P] [US4] Escribir los tests de clave correcta e incorrecta, salida repetida y copia de la cookie inservible tras salir `[H4-E2] [H4-E3] [H4-E4]` en `tests/integracion/entrar-salir.test.ts`
+- [X] T052 [P] [US4] Escribir el recorrido de entrada, error, salida, caducidad con la página abierta y vuelta atrás del navegador en ambos tamaños `[H4-E1]` a `[H4-E4]` en `tests/e2e/acceso.spec.ts`
 
 ### Implementación de la historia 4
 
-- [ ] T053 [US4] Añadir la entrada por clave y la anulación del acceso a `src/servidor/acceso.ts`, y exponer `entrar` y `salir` con la cookie definida en D7 de research.md en `src/acciones/acceso.ts`
-- [ ] T054 [US4] Sustituir la entrada provisional por el formulario de clave en `src/app/entrar/page.tsx` y `src/components/formulario-entrada.tsx`
-- [ ] T055 [US4] Añadir «Salir» a `src/components/cabecera.tsx` y retirar los datos al caducar, al recuperar la pestaña o al volver atrás en `src/components/vigilante-acceso.tsx`
+- [X] T053 [US4] Añadir la entrada por clave y la anulación del acceso a `src/servidor/acceso.ts`, y exponer `entrar` y `salir` con la cookie definida en D7 de research.md en `src/acciones/acceso.ts`
+- [X] T054 [US4] Sustituir la entrada provisional por el formulario de clave en `src/app/entrar/page.tsx` y `src/components/formulario-entrada.tsx`
+- [X] T055 [US4] Añadir «Salir» a `src/components/cabecera.tsx` y retirar los datos al caducar, al recuperar la pestaña o al volver atrás en `src/components/vigilante-acceso.tsx`
 
 **Control**: ningún dato visible sin acceso vigente.
 

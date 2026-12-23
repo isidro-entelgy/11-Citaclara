@@ -16,6 +16,7 @@ import {
 import type { EstadoFinal } from "@/dominio/estados-cita";
 import { FALLO_INESPERADO } from "@/dominio/mensajes";
 import type { CitaDeAgenda } from "@/servidor/agenda";
+import { pedirClave } from "../vigilante-acceso";
 import { Horas } from "./tramo";
 
 const TEXTOS: Record<
@@ -85,7 +86,7 @@ export function AccionesCita({ cita, permitidas, alCambiar }: Props) {
         setAbierto(false);
       } else {
         alCambiar(null);
-        if (resultado.motivo === "acceso_caducado") return router.replace("/entrar");
+        if (resultado.motivo === "acceso_caducado") return pedirClave();
         const definitivo = resultado.motivo !== "aun_no_empezada";
         setError({ mensaje: resultado.mensaje, definitivo });
       }

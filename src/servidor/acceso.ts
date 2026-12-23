@@ -1,5 +1,7 @@
 import { createHash, randomBytes, scrypt } from "node:crypto";
 import { promisify } from "node:util";
+import { rechazar } from "../dominio/mensajes.ts";
+import type { Resultado } from "../dominio/tipos.ts";
 import { bd } from "./bd.ts";
 
 const DURACION_MS = 12 * 60 * 60 * 1000;
@@ -35,6 +37,23 @@ export async function crearAcceso(
     INSERT INTO acceso (huella, clinica_id, caduca_en)
     VALUES (${huellaDeAcceso(idAcceso)}, ${clinicaId}, ${caducaEn})`;
   return { idAcceso, caducaEn };
+}
+
+/** Abre un acceso a la clínica que tiene esa clave. El rechazo no revela nada de ninguna. */
+export async function entrar(
+  clave: string,
+  reloj: () => Date,
+): Promise<Resultado<{ idAcceso: string; caducaEn: Date }>> {
+  const [clinica] = await bd()<{ id: string }[]>`
+    SELECT id FROM clinica WHERE clave_huella = ${await huellaDeClave(clave)}`;
+  if (!clinica) return rechazar("clave_incorrecta");
+  return { ok: true, ...(await crearAcceso(clinica.id, reloj)) };
+}
+
+/** Anula el acceso: una copia de la cookie deja de servir. Repetirlo no falla. */
+export async function salir({ idAcceso }: Contexto): Promise<void> {
+  if (!idAcceso) return;
+  await bd()`DELETE FROM acceso WHERE huella = ${huellaDeAcceso(idAcceso)}`;
 }
 
 /** Devuelve la clínica del acceso, o `null` si no existe o ha caducado. Nunca lo prolonga. */

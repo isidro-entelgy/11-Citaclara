@@ -19,6 +19,7 @@ import { FALLO_INESPERADO } from "@/dominio/mensajes";
 import { calcularFin, horasDeInicio, ofrece } from "@/dominio/reglas-cita";
 import { esFechaValida, instanteEnMadrid } from "@/dominio/tiempo";
 import type { Campo, Profesional, Servicio } from "@/dominio/tipos";
+import { pedirClave } from "../vigilante-acceso";
 import { type PacienteElegido, SelectorPaciente } from "./selector-paciente";
 
 const ID_AVISO = "aviso-cita";
@@ -58,8 +59,6 @@ export function FormularioCita({ profesionales, servicios, inicial }: Props) {
     if (nuevo && servicio && !ofrece(nuevo, servicio)) setServicioId("");
   }
 
-  const alCaducar = () => router.replace("/entrar");
-
   async function registrar(evento: FormEvent) {
     evento.preventDefault();
     // El estado tarda en llegar al botón: esto detiene una segunda pulsación inmediata.
@@ -79,7 +78,7 @@ export function FormularioCita({ profesionales, servicios, inicial }: Props) {
       if (resultado.ok) {
         return router.push(`/agenda?${new URLSearchParams({ profesional: profesionalId, fecha })}`);
       }
-      if (resultado.motivo === "acceso_caducado") return alCaducar();
+      if (resultado.motivo === "acceso_caducado") return pedirClave();
       setError(resultado);
     } catch {
       setError({ mensaje: FALLO_INESPERADO });
@@ -139,7 +138,7 @@ export function FormularioCita({ profesionales, servicios, inicial }: Props) {
       <SelectorPaciente
         paciente={paciente}
         alElegir={setPaciente}
-        alCaducar={alCaducar}
+        alCaducar={pedirClave}
         idAviso={error?.campo === "paciente" ? ID_AVISO : undefined}
       />
 
