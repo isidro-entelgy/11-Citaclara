@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import type { EstadoCita } from "../../src/dominio/tipos.ts";
+import type { CanalCancelacion, EstadoCita } from "../../src/dominio/tipos.ts";
 import { crearAcceso, huellaDeClave } from "../../src/servidor/acceso.ts";
 import { bd } from "../../src/servidor/bd.ts";
 import { exigirBasePruebas } from "./base-pruebas.ts";
@@ -64,9 +64,13 @@ type DatosDeCita = {
   inicio: Date;
   fin: Date;
   estado: EstadoCita;
+  canceladaDesde: CanalCancelacion | null;
 };
 
-/** Inserta una cita directamente, sin pasar por las reglas de la aplicación. */
+/**
+ * Inserta una cita directamente, sin pasar por las reglas de la aplicación. Si está cancelada y no se
+ * indica el canal, es recepción (RN9).
+ */
 export async function insertarCita(
   clinica: ClinicaDePrueba,
   inicio: Date,
@@ -81,12 +85,15 @@ export async function insertarCita(
     inicio,
     fin,
     estado: "reservada",
+    canceladaDesde: cambios.estado === "cancelada" ? "recepcion" : null,
     ...cambios,
   };
   const id = randomUUID();
   await bd()`
-    INSERT INTO cita (id, clinica_id, profesional_id, servicio_id, paciente_id, inicio, fin, estado)
+    INSERT INTO cita (id, clinica_id, profesional_id, servicio_id, paciente_id, inicio, fin, estado,
+                      cancelada_desde)
     VALUES (${id}, ${cita.clinicaId}, ${cita.profesionalId}, ${cita.servicioId},
-            ${cita.pacienteId}, ${cita.inicio}, ${cita.fin}, ${cita.estado})`;
+            ${cita.pacienteId}, ${cita.inicio}, ${cita.fin}, ${cita.estado},
+            ${cita.canceladaDesde})`;
   return id;
 }

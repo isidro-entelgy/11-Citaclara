@@ -208,6 +208,27 @@ desde la fase 2; aquí se añaden la entrada, la salida y la caducidad visible.
 
 ---
 
+## Fase 9: Enmienda del canal de cancelación (RN9)
+
+**Objetivo**: que cada cita cancelada diga por dónde se canceló, con la 001 como única dueña del dato.
+
+**Prueba independiente**: cancelar desde la agenda, insertar canceladas por portal y por email, y comprobar el
+canal guardado y la etiqueta de cada una.
+
+- [X] T070 [P] Escribir los tests de canal y estado, valor desconocido y migración con canceladas previas `[RN9]` en `tests/integracion/esquema.test.ts`, y adaptar `insertarCita` en `tests/utilidades/clinica.ts`
+- [X] T071 [P] [US3] Escribir los tests de canal guardado, ausente e invariable `[H3-E7] [H3-E8] [RN9] [FR-015]` en `tests/integracion/cambiar-estado.test.ts` y `tests/e2e/estados.spec.ts`
+- [X] T072 [P] [US2] Escribir los tests del canal y la etiqueta en la agenda `[H2-E7] [FR-012]` en `tests/integracion/agenda.test.ts` y `tests/e2e/agenda.spec.ts`
+- [X] T073 [P] [US5] Escribir los tests del canal de la demostración y de que la historia de la semilla no cambia `[FR-023] [FR-025]` en `tests/integracion/carga-demo.test.ts` y `tests/unidad/generador-demo.test.ts`
+- [X] T074 Crear `db/migraciones/004_canal_cancelacion.sql` y el tipo `CanalCancelacion` en `src/dominio/tipos.ts`
+- [X] T075 [US3] Guardar el canal al cancelar en `src/servidor/citas.ts`
+- [X] T076 [US2] Devolver el canal en `src/servidor/agenda.ts` y mostrar la etiqueta en `src/components/agenda/tarjeta-cita.tsx`
+- [X] T077 [US5] Asignar el canal en `src/demo/cargar.ts`, sin tocar `src/demo/generador.ts`
+- [X] T078 Ejecutar `npm run verificar`, `npm test` y `npm run test:e2e`, y anotar resultados en `specs/001-nucleo-agenda/quickstart.md`
+
+**Control**: ninguna cancelada sin canal y ninguna cifra de la demostración distinta.
+
+---
+
 ## Dependencias y orden
 
 ```text
@@ -222,6 +243,7 @@ T001 → Preparación → Base común ─┬─ US1 ─┬─ US2 ── US3 ─
 - **US2** se puede consultar sin US1; el recorrido de alta desde un hueco (T038) necesita T035.
 - **US3** añade código a archivos de US1 (T031, T032) y de US2 (T042), por lo que va después de ambas.
 - **Cierre**: T062 a T065 cuando estén las cinco historias; después T066, T067, T068 y T069.
+- **Enmienda RN9**: T070 a T073 → T074 → T075 a T077 → T078. No depende de T069.
 
 Dentro de cada historia: pruebas que fallan, reglas puras, servidor, acciones y, por último, pantallas.
 

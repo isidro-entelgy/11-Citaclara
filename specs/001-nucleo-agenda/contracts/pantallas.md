@@ -21,6 +21,7 @@ Las direcciones no contienen nombres, teléfonos ni emails.
   duración, pero nunca recorta el texto.
 - Cada hueco dice «Libre». Si se puede reservar, incluye «Reservar»; el siguiente disponible se destaca.
 - Las citas canceladas y no asistidas aparecen debajo, en orden, bajo «No ocupan tiempo».
+- Una cancelada dice «Cancelada» si su canal es recepción y «Cancelada por el paciente» si es portal o email.
 - Cada cita reservada ofrece solo las acciones permitidas. Todas piden confirmación con el paciente, la
   hora, el nuevo estado y «No se podrá deshacer».
 - En fin de semana se muestra «La clínica está cerrada» y ningún hueco.
@@ -65,6 +66,7 @@ Los estados se distinguen por texto e icono, además del color.
 | Reservada | Reloj | Fondo de acento suave |
 | Completada | Marca de verificación | Fondo neutro |
 | Cancelada | Aspa | Sin fondo, en su sección |
+| Cancelada por el paciente | Aspa | Sin fondo, en su sección |
 | No asistida | Persona ausente | Sin fondo, en su sección |
 
 ## Accesibilidad y adaptación

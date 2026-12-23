@@ -13,6 +13,12 @@ const ESTADOS: Record<EstadoCita, { texto: string; Icono: typeof ClockIcon; esti
   no_asistida: { texto: "No asistida", Icono: UserXIcon, estilo: "" },
 };
 
+/** FR-012: el portal y el email comparten etiqueta; recepción conserva la del estado. */
+function etiquetaDe({ estado, canceladaDesde }: CitaDeAgenda): string {
+  const porElPaciente = canceladaDesde === "portal" || canceladaDesde === "email";
+  return porElPaciente ? "Cancelada por el paciente" : ESTADOS[estado].texto;
+}
+
 type Props = {
   cita: CitaDeAgenda;
   /** `null` hasta conocer la hora actual: mientras tanto solo se ofrece lo que no depende de ella. */
@@ -24,7 +30,7 @@ export const idDeTarjeta = (citaId: string) => `cita-${citaId}`;
 
 export function TarjetaCita({ cita, ahora, alCambiar }: Props) {
   const permitidas = accionesPermitidas(cita, ahora ?? new Date(0));
-  const { texto, Icono, estilo } = ESTADOS[cita.estado];
+  const { Icono, estilo } = ESTADOS[cita.estado];
   return (
     <article
       id={idDeTarjeta(cita.id)}
@@ -36,7 +42,7 @@ export function TarjetaCita({ cita, ahora, alCambiar }: Props) {
         <Horas inicio={cita.inicio} fin={cita.fin} />
         <p className="flex items-center gap-1.5">
           <Icono aria-hidden className="size-4" />
-          {texto}
+          {etiquetaDe(cita)}
         </p>
       </div>
       <p className="mt-1 font-medium">{cita.paciente}</p>

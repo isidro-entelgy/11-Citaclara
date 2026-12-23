@@ -49,7 +49,7 @@ Devuelve la cita creada.
 ### `cambiarEstadoCita`
 
 Entrada: `citaId`, `estado` (`completada`, `cancelada` o `no_asistida`). La confirmación previa se pide en
-pantalla.
+pantalla. No acepta el canal de cancelación: al cancelar, el sistema registra `recepcion` (RN9).
 
 ## Motivos de rechazo
 

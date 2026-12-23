@@ -103,6 +103,8 @@ export async function cargarDemo(sql: Sql, opciones: OpcionesDeCarga): Promise<R
           profesional_id: profesionalId,
           servicio_id: servicioId,
           paciente_id: pacienteId,
+          // RN9: fuera del generador, para no alterar la historia que determina la semilla.
+          cancelada_desde: c.estado === "cancelada" ? "recepcion" : null,
         })),
       )}
       ON CONFLICT DO NOTHING`;

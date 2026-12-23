@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { beforeEach, expect, test } from "vitest";
 import { instanteEnMadrid } from "../../src/dominio/tiempo.ts";
-import type { EstadoCita } from "../../src/dominio/tipos.ts";
+import type { CanalCancelacion, EstadoCita } from "../../src/dominio/tipos.ts";
 import { obtenerAgenda } from "../../src/servidor/agenda.ts";
 import { bd } from "../../src/servidor/bd.ts";
 import { cambiarEstadoCita, crearCita } from "../../src/servidor/citas.ts";
@@ -34,6 +34,12 @@ const reservar = (hora: string) =>
 async function estadoDe(id: string): Promise<EstadoCita | undefined> {
   const [fila] = await bd()<{ estado: EstadoCita }[]>`SELECT estado FROM cita WHERE id = ${id}`;
   return fila?.estado;
+}
+
+async function canalDe(id: string): Promise<CanalCancelacion | null | undefined> {
+  const [fila] = await bd()<{ canal: CanalCancelacion | null }[]>`
+    SELECT cancelada_desde AS canal FROM cita WHERE id = ${id}`;
+  return fila?.canal;
 }
 
 async function huecos() {
@@ -78,6 +84,35 @@ test("[H3-E2] [FR-015] cancelada antes de empezar, su intervalo vuelve a estar l
   expect(await huecos()).toEqual(LIBRE);
   expect(await reservar("10:00")).toMatchObject({ ok: true });
 });
+
+test("[H3-E7] [RN9] [FR-015] al cancelar queda el canal recepción, que no se puede elegir", async () => {
+  const id = await insertarCita(clinica, a("10:00"), a("10:45"));
+  const datos = { citaId: id, estado: "cancelada", canceladaDesde: "portal" };
+  expect(await cambiarEstadoCita(clinica.contexto, datos)).toMatchObject({ ok: true });
+  expect(await canalDe(id)).toBe("recepcion");
+});
+
+test.each(["completada", "no_asistida"])(
+  "[H3-E8] [RN9] una cita %s no tiene canal de cancelación",
+  async (estado) => {
+    const id = await insertarCita(clinica, a("10:00"), a("10:45"));
+    ponerReloj("10:20");
+    expect(await cambiar(id, estado)).toMatchObject({ ok: true });
+    expect(await canalDe(id)).toBeNull();
+  },
+);
+
+test.each(["portal", "email"] as const)(
+  "[RN9] [RN4] cancelar en recepción una cita ya cancelada por %s no cambia su canal",
+  async (canceladaDesde) => {
+    const id = await insertarCita(clinica, a("10:00"), a("10:45"), {
+      estado: "cancelada",
+      canceladaDesde,
+    });
+    expect(await cambiar(id, "cancelada")).toEqual(YA_NO_RESERVADA);
+    expect(await canalDe(id)).toBe(canceladaDesde);
+  },
+);
 
 test("[H3-E3] [RN5] no asistida, deja de ocupar tiempo", async () => {
   const id = await insertarCita(clinica, a("10:00"), a("10:45"));
@@ -130,7 +165,7 @@ test("[RN5] una cita terminada sigue reservada hasta que alguien la marca", asyn
   expect(await cambiar(id, "completada")).toMatchObject({ ok: true });
 });
 
-test("[RN4] de varios cambios simultáneos solo se aplica uno", async () => {
+test("[RN4] [RN9] de varios cambios simultáneos solo se aplica uno", async () => {
   ponerReloj("18:00");
   for (let i = 0; i < RONDAS; i++) {
     const id = await insertarCita(clinica, a("10:00"), a("10:45"), {
@@ -143,6 +178,7 @@ test("[RN4] de varios cambios simultáneos solo se aplica uno", async () => {
     expect(aplicados).toHaveLength(1);
     expect(resultados.filter((r) => !r.ok)).toEqual(Array(3).fill(YA_NO_RESERVADA));
     expect(await estadoDe(id)).toBe(aplicados[0]);
+    expect(await canalDe(id)).toBe(aplicados[0] === "cancelada" ? "recepcion" : null);
     await bd()`DELETE FROM cita WHERE id = ${id}`;
   }
 });

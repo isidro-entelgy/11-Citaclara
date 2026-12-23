@@ -42,7 +42,7 @@ regla o el escenario que comprueba, por ejemplo `[RN1]` o `[H1-E5]`.
 | 2 | Entrar y elegir a María en el siguiente día laborable | Fecha completa, citas y huecos con inicio y fin | H2 |
 | 3 | Reservar una sesión de fisioterapia desde un hueco suficiente | Fin 45 minutos después y precio 40,00 €; la agenda se actualiza | H1-E1, FR-014 |
 | 4 | Reservar 15 minutos después para María | Se rechaza por hueco ocupado y se conservan los datos | H1-E2 |
-| 5 | Cancelar la primera cita y confirmar | Pasa a «No ocupan tiempo» y el hueco se puede reservar | H3-E2, H2-E5 |
+| 5 | Cancelar la primera cita y confirmar | Pasa a «No ocupan tiempo» como «Cancelada» y el hueco se puede reservar | H3-E2, H3-E7, H2-E5 |
 | 6 | Abrir un sábado | «La clínica está cerrada», sin huecos | H2-E6 |
 | 7 | Repetir `npm run demo` | No cambia lo añadido ni se duplica nada | H5-E4 |
 | 8 | Repetir los pasos 2 a 5 con 360 px de ancho | Mismas funciones, sin desplazamiento horizontal | SC-006 |
@@ -80,3 +80,19 @@ En un equipo de desarrollo con Windows 11, Node.js 24.10.0 y PostgreSQL 18.7.
 - **SC-005**: la carga más lenta de la agenda tardó 627 ms a 1366 px y 288 ms a 360 px, con 10 mediciones en
   cada tamaño sobre los días con más citas.
 - **SC-003 y SC-004**: pendientes. Falta la prueba con personas de recepción (T069).
+
+### 23 de diciembre de 2026, enmienda RN9
+
+Mismo equipo, con poca memoria libre (alrededor de 1 GB) y otras aplicaciones abiertas.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run verificar` | Correcto |
+| Pruebas de `npm test` | 255 correctas, ejecutadas en dos partes: 232 y, sin otra carga, 23 de simultaneidad |
+| `npm run test:e2e` | 106 correctas en una sola ejecución |
+
+- **SC-005**: la carga más lenta de la agenda tardó 526 ms a 1366 px y 235 ms a 360 px, con 10 mediciones en
+  cada tamaño.
+- **Falta de memoria**: con menos memoria libre, una ejecución anterior tuvo 14 fallos, sobre todo por esperas
+  agotadas. El recorrido solo con teclado a 360 px falló tres veces antes de pasar, sin cambios en el código.
+  Conviene cerrar otras aplicaciones antes de lanzar los recorridos.

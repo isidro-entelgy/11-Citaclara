@@ -16,6 +16,10 @@ PostgreSQL impide por sí mismo que un profesional tenga dos citas solapadas. Ad
 mismo profesional se atienden por turno para que las reservas simultáneas reciban una respuesta rápida y
 comprensible. Las decisiones y las pruebas previas están en [research.md](./research.md).
 
+**Enmienda del 2026-12-23**: cada cita cancelada guarda su canal de cancelación (RN9). Supone una columna,
+una migración y una etiqueta más en la agenda; no hay pantallas, acciones ni dependencias nuevas. Ver
+D11 en [research.md](./research.md).
+
 ## Contexto técnico
 
 **Lenguaje y versión**: TypeScript 7.1 en modo estricto; Node.js 24 LTS
@@ -47,7 +51,7 @@ No quedan aspectos por aclarar.
 
 | Principio | Resultado | Cómo se cumple |
 |---|---|---|
-| I. La spec va primero | Cumple | Spec aprobada el 2026-12-22 y propietario registrado en `specs/MAPA.md` |
+| I. La spec va primero | Cumple | Spec aprobada el 2026-12-22, enmienda RN9 aprobada el 2026-12-23 y propietario registrado en `specs/MAPA.md` |
 | II. Números | Cumple | Céntimos enteros, instantes con zona horaria y formato único `es-ES` |
 | III. Solape | Cumple | Restricción en la base de datos, turno por profesional y pruebas simultáneas |
 | IV. Simplicidad | Cumple | Una aplicación, seis tablas, sin API pública, ORM ni librería de autenticación |
@@ -114,7 +118,8 @@ directamente con Node.
 
 - **Unidad**: horario, cuartos de hora, huecos, hora propuesta, estados, formatos y cambio de hora.
 - **Integración**: solape por cada lado, citas contiguas, reservas simultáneas, cancelar mientras se
-  reserva, dos cambios de estado a la vez, separación entre clínicas y recarga de la demostración.
+  reserva, dos cambios de estado a la vez, canal de cancelación y su migración, separación entre clínicas y
+  recarga de la demostración.
 - **Recorridos**: historias 1 a 4 en ambos anchos, teclado, accesibilidad, caducidad y salida.
 
 Cada test de integración crea su propia clínica, de modo que pueden ejecutarse en paralelo.
@@ -126,6 +131,7 @@ Cada test de integración crea su propia clínica, de modo que pueden ejecutarse
 | Intentos de clave sin límite | Alguien podría probar claves de forma automática | Claves de 16 caracteres como mínimo; decidirlo en una spec antes de publicar con datos reales |
 | Vitest, Playwright y axe sin probar con este conjunto | Posible ajuste de versiones | Verificarlos en la primera tarea |
 | Alojamiento sin decidir | No se puede publicar todavía | Fuera de esta spec; la aplicación solo exige Node.js y PostgreSQL |
+| La 002 y la 003 dependen del canal (RN9) | Sus migraciones chocarían con la de la 001 | Integrar antes la 001 y numerar las suyas a partir de 005 |
 | SC-003 y SC-004 requieren personas | Los tests no los demuestran | Prueba con recepción antes de darlos por cumplidos |
 
 ## Complejidad justificada

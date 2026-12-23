@@ -7,7 +7,7 @@ import {
 import { rechazar, rechazarDato } from "../dominio/mensajes.ts";
 import { estaCerrada } from "../dominio/reglas-cita.ts";
 import { esFechaValida, limitesDelDia } from "../dominio/tiempo.ts";
-import type { EstadoCita, Profesional, Resultado } from "../dominio/tipos.ts";
+import type { CanalCancelacion, EstadoCita, Profesional, Resultado } from "../dominio/tipos.ts";
 import { type Contexto, verificarAcceso } from "./acceso.ts";
 import { bd } from "./bd.ts";
 import { esIdentificador } from "./identificador.ts";
@@ -17,6 +17,8 @@ export type CitaDeAgenda = {
   inicio: Date;
   fin: Date;
   estado: EstadoCita;
+  /** RN9: solo en las canceladas. */
+  canceladaDesde: CanalCancelacion | null;
   paciente: string;
   servicio: string;
 };
@@ -50,7 +52,8 @@ export async function obtenerAgenda(
       FROM profesional
       WHERE clinica_id = ${clinicaId} AND id = ${profesionalId}`,
     bd()<CitaDeAgenda[]>`
-      SELECT c.id, c.inicio, c.fin, c.estado, p.nombre AS paciente, s.nombre AS servicio
+      SELECT c.id, c.inicio, c.fin, c.estado, c.cancelada_desde AS "canceladaDesde",
+             p.nombre AS paciente, s.nombre AS servicio
       FROM cita c
         JOIN paciente p ON p.id = c.paciente_id
         JOIN servicio s ON s.id = c.servicio_id

@@ -79,6 +79,19 @@ test("[H5-E1] [H5-E3] [SC-002] [FR-022] la primera carga guarda la clínica comp
   expect(await contarSolapes(sql)).toBe(0);
 });
 
+test("[FR-023] [RN9] todas las canceladas de la demostración tienen el canal recepción", async () => {
+  const { sql } = await baseVacia();
+  await cargarDemo(sql, OPCIONES);
+  const canales = await sql`
+    SELECT DISTINCT estado, cancelada_desde AS canal FROM cita ORDER BY estado`;
+  expect([...canales]).toEqual([
+    { estado: "cancelada", canal: "recepcion" },
+    { estado: "completada", canal: null },
+    { estado: "no_asistida", canal: null },
+    { estado: "reservada", canal: null },
+  ]);
+});
+
 test("[H5-E2] [SC-007] [FR-025] dos cargas desde cero no tienen diferencias", async () => {
   const [una, otra] = await Promise.all([baseVacia(), baseVacia()]);
   await Promise.all([cargarDemo(una.sql, OPCIONES), cargarDemo(otra.sql, OPCIONES)]);

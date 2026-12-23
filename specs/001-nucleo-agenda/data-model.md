@@ -65,6 +65,7 @@ clinica 1 ── * profesional ─┐
 | `inicio` | timestamptz | Múltiplo de 15 minutos |
 | `fin` | timestamptz | Posterior a `inicio`; lo calcula el sistema |
 | `estado` | text | `reservada`, `completada`, `cancelada` o `no_asistida`; por defecto `reservada` |
+| `cancelada_desde` | text, opcional | Canal de cancelación: `recepcion`, `portal` o `email`. Presente si y solo si `estado = 'cancelada'` |
 
 ### acceso
 
@@ -89,6 +90,9 @@ La tabla de control de migraciones es interna y no forma parte del modelo de neg
 
 - **Misma clínica (FR-019)**: `profesional`, `servicio` y `paciente` tienen `UNIQUE (clinica_id, id)`, y
   `cita` los referencia con claves foráneas compuestas `(clinica_id, …_id)`.
+- **Canal de cancelación (RN9)**: `cita_canal_conocido` limita los valores y `cita_canal_si_cancelada` exige
+  `(estado = 'cancelada') = (cancelada_desde IS NOT NULL)`. La migración `004_canal_cancelacion.sql` pone
+  `recepcion` en las canceladas que ya existían.
 
 ## Dónde se aplica cada regla
 
@@ -101,6 +105,7 @@ La tabla de control de migraciones es interna y no forma parte del modelo de neg
 | RN6 especialidad | Compara profesional y servicio | — |
 | RN7 horario | En hora de Madrid, lunes a viernes, 9:00–20:00 | — |
 | RN8 cada 15 minutos | Al registrar | Comprobación sobre `inicio` |
+| RN9 canal | Lo fija el servidor al cancelar, nunca el formulario | `cita_canal_conocido` y `cita_canal_si_cancelada` |
 | FR-019 misma clínica | La clínica procede del acceso, nunca del formulario | Claves foráneas compuestas |
 
 ## Estados de la cita
@@ -128,7 +133,8 @@ Los tres estados finales son definitivos.
 1. Comprobar el acceso y localizar la cita dentro de su clínica.
 2. Bloquear la fila del profesional.
 3. Tomar la hora actual y validar FR-016.
-4. Actualizar solo si sigue `reservada`. Cero filas significa que otra persona la cambió antes.
+4. Actualizar solo si sigue `reservada`. Si se cancela, la misma escritura guarda `cancelada_desde`, que
+   desde la agenda es siempre `recepcion`. Cero filas significa que otra persona la cambió antes.
 
 La carga de demostración bloquea también a los profesionales, siempre en orden de `id`. Toda feature
 futura que escriba en la agenda debe seguir el mismo orden: profesional primero, cita después.

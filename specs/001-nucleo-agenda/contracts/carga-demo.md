@@ -19,7 +19,7 @@ npm run demo -- [--fecha AAAA-MM-DD] [--semilla TEXTO]
   aplican. No cambian la clave ni ningún dato existente.
 - Todo ocurre en una transacción: se carga completo o no se carga nada.
 - Las citas de las 8 semanas anteriores están cerradas y las de las 2 semanas siguientes, reservadas, con
-  los volúmenes de FR-023 y FR-024.
+  los volúmenes de FR-023 y FR-024. Las canceladas tienen el canal `recepcion` (RN9).
 - Las citas que solaparían con otra existente se omiten y se cuentan en el resumen.
 - Nunca toca los datos de otras clínicas.
 

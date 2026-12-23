@@ -3,7 +3,7 @@ import { esEstadoFinal, revisarCambio } from "../dominio/estados-cita.ts";
 import { rechazar, rechazarDato, rechazarPorProfesional } from "../dominio/mensajes.ts";
 import { revisarCita } from "../dominio/reglas-cita.ts";
 import { esFechaValida, esHoraValida } from "../dominio/tiempo.ts";
-import type { Campo, Cita, Resultado, Servicio } from "../dominio/tipos.ts";
+import type { Campo, CanalCancelacion, Cita, Resultado, Servicio } from "../dominio/tipos.ts";
 import { type Contexto, verificarAcceso } from "./acceso.ts";
 import { bd } from "./bd.ts";
 import { esIdentificador } from "./identificador.ts";
@@ -114,8 +114,10 @@ export async function cambiarEstadoCita(
     const revision = revisarCambio(actual, estado, contexto.reloj());
     if (!revision.ok) return revision;
 
+    // RN9: por aquí solo cancela recepción. El canal no es un dato de entrada.
+    const canal: CanalCancelacion | null = estado === "cancelada" ? "recepcion" : null;
     const [cita] = await tx<Cita[]>`
-      UPDATE cita SET estado = ${estado}
+      UPDATE cita SET estado = ${estado}, cancelada_desde = ${canal}
       WHERE clinica_id = ${clinicaId} AND id = ${citaId} AND estado = 'reservada'
       RETURNING id, profesional_id AS "profesionalId", servicio_id AS "servicioId",
                 paciente_id AS "pacienteId", inicio, fin, estado`;

@@ -1,5 +1,8 @@
 export type EstadoCita = "reservada" | "completada" | "cancelada" | "no_asistida";
 
+/** RN9: por dónde se canceló una cita, no quién lo decidió. `email` es el enlace del recordatorio. */
+export type CanalCancelacion = "recepcion" | "portal" | "email";
+
 export type Profesional = {
   id: string;
   nombre: string;

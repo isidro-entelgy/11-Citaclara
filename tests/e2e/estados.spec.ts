@@ -57,7 +57,7 @@ test("[H3-E1] completada: el intervalo sigue ocupado y ya no ofrece acciones", a
   expect(await estadoDe(id)).toBe("completada");
 });
 
-test("[H3-E2] [H3-E4] [FR-014] una cita futura solo se puede cancelar, y libera el hueco", async ({
+test("[H3-E2] [H3-E4] [H3-E7] [FR-014] una cita futura solo se puede cancelar, y libera el hueco", async ({
   page,
 }) => {
   const id = await citaDe(FUTURO);
@@ -71,7 +71,7 @@ test("[H3-E2] [H3-E4] [FR-014] una cita futura solo se puede cancelar, y libera 
 
   await expect(tramos(page)).toHaveCount(1);
   await expect(tramos(page)).toContainText("Libre");
-  await expect(aparte(page)).toContainText("Cancelada");
+  await expect(aparte(page).getByText("Cancelada", { exact: true })).toBeVisible();
   await expect(aparte(page).getByRole("button")).toHaveCount(0);
   await expect(aparte(page).getByRole("article")).toBeFocused();
   expect(await estadoDe(id)).toBe("cancelada");

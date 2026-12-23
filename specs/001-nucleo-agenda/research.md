@@ -161,6 +161,20 @@ Node. El alojamiento en producción no se decide: la spec no lo pide.
 **Limitación conocida**: los binarios de PostgreSQL para Windows fallaron al arrancar desde una ruta con
 tilde. Docker evita el problema, pero Docker Desktop debe estar abierto.
 
+## D11. Canal de cancelación (RN9)
+
+**Decisión**: una columna `cancelada_desde` en `cita`, con los valores `recepcion`, `portal` y `email`. La
+base de datos exige que exista si y solo si la cita está cancelada. `cambiarEstadoCita` guarda `recepcion`
+en la misma escritura que cancela, y la carga de la demostración también.
+
+**Motivo**: resuelve S2 de la revisión cruzada con un solo dato, que pertenece a la 001. La restricción
+impide cancelar sin decir por dónde, también desde otras features. La demostración asigna el canal al cargar,
+no en el generador, así que la semilla sigue dando la misma historia.
+
+**Alternativas descartadas**: *que la 002 creara la columna y la 003 la ampliara* (el dato tendría dos
+dueños); *un estado por canal* (cambiaría RN4 y la restricción de RN1); *guardar también el momento de la
+cancelación* (ninguna regla de la 001 lo necesita).
+
 ## Fuentes
 
 - Next.js: [instalación](https://nextjs.org/docs/app/getting-started/installation),

@@ -74,6 +74,30 @@ test("[H2-E1] [H2-E5] [FR-010] muestra citas, huecos y lo que no ocupa tiempo", 
   await comprobarPantalla(page);
 });
 
+test("[H2-E7] [RN9] [FR-012] distingue con texto las canceladas por el paciente", async ({
+  page,
+}) => {
+  for (const [i, canceladaDesde] of (["recepcion", "portal", "email"] as const).entries()) {
+    await insertarCita(clinica, a(`1${i}:00`), a(`1${i}:45`), {
+      estado: "cancelada",
+      canceladaDesde,
+    });
+  }
+  await abrir(page);
+
+  await expect(tramos(page)).toHaveCount(1);
+  const aparte = page.getByRole("region", { name: "No ocupan tiempo" }).getByRole("listitem");
+  await expect(aparte).toHaveCount(3);
+  for (const [i, etiqueta] of [
+    "Cancelada",
+    "Cancelada por el paciente",
+    "Cancelada por el paciente",
+  ].entries()) {
+    await expect(aparte.nth(i).getByText(etiqueta, { exact: true })).toBeVisible();
+  }
+  await comprobarPantalla(page);
+});
+
 test("[H2-E2] [H2-E3] [FR-008] recorre profesionales y días", async ({ page }) => {
   await insertarCita(clinica, a("10:00"), a("10:45"));
   await abrir(page);

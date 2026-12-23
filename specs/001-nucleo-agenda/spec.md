@@ -4,7 +4,8 @@
 
 **Creada**: 2026-12-22
 
-**Estado**: Aprobada el 2026-12-22
+**Estado**: Aprobada el 2026-12-22. Enmienda del 2026-12-23 (RN9, canal de cancelación) aprobada
+el 2026-12-23
 
 **Petición original**: «Núcleo de agenda de CitaClara para clínicas pequeñas (2-5 profesionales): la
 recepción gestiona la agenda y los pacientes solo existen como fichas. Incluye clínica,
@@ -21,6 +22,20 @@ clave de clínica; y los datos de demostración de Clínica Eleva.»
 - Q: ¿Debe impedirse que un mismo paciente tenga dos citas a la vez con profesionales distintos? → A: No; se permite sin aviso, porque la regla solo protege al profesional.
 - Q: Después de entrar con la clave, ¿cuánto tiempo sigue abierto el acceso antes de volver a pedirla? → A: 12 horas desde que se entra, con una opción «Salir» visible.
 - Q: Si se carga la demostración cuando Clínica Eleva ya tiene datos, ¿qué pasa con lo que ya hay? → A: Se conserva lo añadido y solo se completa lo que falte.
+
+### Session 2026-12-23
+
+Enmienda para resolver el solapamiento S2 de la
+[revisión cruzada](../000-revision-cruzada-jul2026.md): la 002 y la 003 añadían a la cita dos datos
+incompatibles sobre el origen de una cancelación.
+
+- Q: ¿Qué spec define el origen de una cancelación y con qué valores? → A: La 001, con un solo dato, el
+  canal de cancelación: recepción, portal o email (RN9). La 002 y la 003 remiten a esta regla.
+- Q: ¿El canal dice quién decidió cancelar? → A: No, solo por dónde se canceló. Si el paciente llama y
+  cancela recepción, el canal es recepción.
+- Q: ¿Cómo ve recepción en la agenda cada canal? → A: «Cancelada» si es recepción y «Cancelada por el
+  paciente» si es portal o email, sin distinguir entre estos dos.
+- Q: ¿Qué canal tienen las citas ya canceladas y las de la demostración? → A: Recepción.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
@@ -95,6 +110,9 @@ cita y cada hueco con su inicio y su fin.
    ocupando tiempo.
 6. **Dado** un sábado o un domingo, **cuando** recepción abre la agenda, **entonces** ve que la clínica
    está cerrada y no se le ofrece ningún hueco.
+7. **Dado** un día con tres citas canceladas, una por cada canal de RN9, **cuando** recepción abre la
+   agenda, **entonces** la del canal recepción muestra «Cancelada», las de los canales portal y email
+   muestran «Cancelada por el paciente», y ninguna de las tres ocupa tiempo.
 
 ---
 
@@ -122,6 +140,11 @@ el efecto en el hueco y el rechazo de cualquier segundo cambio.
    **entonces** el cambio se rechaza y la cita sigue como estaba.
 6. **Dado** una cita reservada, **cuando** recepción elige una acción, **entonces** se le avisa de que no
    se podrá deshacer; si no confirma, la cita sigue reservada.
+7. **Dado** una cita reservada, **cuando** recepción la cancela, también si lo hace porque el paciente ha
+   llamado para pedirlo, **entonces** queda registrado el canal recepción, sin que nadie tenga que
+   indicarlo, y la agenda muestra «Cancelada».
+8. **Dado** una cita reservada que ya ha empezado, **cuando** recepción la marca como completada o no
+   asistida, **entonces** la cita no tiene canal de cancelación.
 
 ---
 
@@ -183,6 +206,10 @@ comparar el resultado completo.
   dos citas ocupándolo.
 - **Dos cambios de estado simultáneos sobre la misma cita**: solo se aplica uno; el otro recibe el
   aviso de que la cita ya no está reservada.
+- **Dos cancelaciones simultáneas de la misma cita por canales distintos**: solo se aplica una, y el canal
+  registrado es el de esa; la otra no lo cambia.
+- **Citas canceladas antes de que se registrara el canal**: su canal es recepción, porque era el único
+  medio de cancelar.
 - **Hora pasada entre abrir y registrar el alta**: se rechaza según RN2.
 - **Cita reservada que ya terminó y nadie ha cerrado**: sigue reservada hasta que recepción la marque;
   nunca cambia sola.
@@ -218,6 +245,16 @@ comparar el resultado completo.
 - **RN7**: el horario de atención es de lunes a viernes, de 9:00 a 20:00, igual para todos los
   profesionales. Toda cita DEBE empezar y terminar dentro de él; puede terminar justo a las 20:00.
 - **RN8**: toda cita DEBE empezar en punto, y cuarto, y media o menos cuarto.
+- **RN9 (canal de cancelación)**: toda cita cancelada DEBE tener exactamente un canal de cancelación, y
+  ninguna cita en otro estado DEBE tenerlo. El canal dice por dónde se canceló, no quién lo decidió:
+  - *recepción*: desde la agenda de la clínica, también cuando el paciente lo pide por teléfono o en el
+    mostrador;
+  - *portal*: por el paciente, desde el portal del paciente;
+  - *email*: por el paciente, desde el enlace de su recordatorio.
+
+  Lo registra el sistema al cancelar, según el medio usado; nadie lo elige ni lo escribe. Es definitivo,
+  como el estado (RN4). Esta regla es la única definición del canal: las specs que ofrezcan cancelar o
+  muestren cancelaciones DEBEN remitir a ella.
 
 ### Requisitos funcionales
 
@@ -249,7 +286,8 @@ comparar el resultado completo.
 - **FR-011**: Los huecos libres DEBEN calcularse dentro del horario de atención de RN7. Los sábados y
   domingos la agenda DEBE indicar que la clínica está cerrada y no ofrecer huecos.
 - **FR-012**: Las citas canceladas y no asistidas DEBEN seguir visibles en su día, diferenciadas y sin
-  ocupar tiempo.
+  ocupar tiempo. Según su canal (RN9), una cancelada DEBE mostrar «Cancelada» si es recepción, o
+  «Cancelada por el paciente» si es portal o email, sin que la diferencia dependa solo del color.
 - **FR-013**: Recepción DEBE poder iniciar el alta desde un hueco libre que no haya pasado, con
   profesional, día y hora de inicio ya rellenos y modificables. La hora propuesta es la primera del
   hueco que cumple RN8 y no ha pasado.
@@ -261,7 +299,8 @@ comparar el resultado completo.
 
 **Estados**
 
-- **FR-015**: Recepción DEBE poder cancelar cualquier cita reservada.
+- **FR-015**: Recepción DEBE poder cancelar cualquier cita reservada. Al hacerlo, el sistema DEBE
+  registrar el canal recepción (RN9) sin pedírselo.
 - **FR-016**: Recepción DEBE poder marcar una cita reservada como completada o no asistida solo a
   partir de su hora de inicio.
 - **FR-017**: El sistema DEBE rechazar todo cambio de estado no permitido por RN4 y pedir confirmación
@@ -305,6 +344,7 @@ comparar el resultado completo.
 - **FR-023**: La demostración DEBE incluir las 8 semanas anteriores a la fecha de referencia, con todas
   sus citas cerradas: entre el 9 % y el 11 % no asistidas, entre el 7 % y el 9 % canceladas y el resto
   completadas. Cada profesional DEBE tener entre 4 y 8 citas cada día laborable de ese periodo.
+  Todas las canceladas de la demostración DEBEN tener el canal recepción (RN9).
 - **FR-024**: La demostración DEBE incluir, en las 2 semanas que empiezan en la fecha de referencia,
   entre 3 y 6 citas reservadas por profesional y día laborable, y dejar cada uno de esos días al menos
   un hueco libre de 60 minutos o más.
@@ -326,7 +366,8 @@ comparar el resultado completo.
 - **Paciente**: ficha de la persona atendida. Tiene nombre, teléfono y email. Pertenece a una clínica y
   no tiene acceso al producto.
 - **Cita**: une un profesional, un servicio y un paciente. Tiene inicio, fin y estado: reservada,
-  completada, cancelada o no asistida.
+  completada, cancelada o no asistida. Si está cancelada, tiene también su canal de cancelación:
+  recepción, portal o email (RN9).
 
 ## Criterios de éxito *(obligatorio)*
 
@@ -352,7 +393,11 @@ comparar el resultado completo.
 
 - **Acceso simplificado (deuda consciente)**: una sola clave compartida por clínica, sin usuarios
   individuales, permisos, recuperación de clave ni registro de quién hizo cada cambio. Debe revisarse
-  en una spec propia antes de ampliar el acceso.
+  en una spec propia antes de ampliar el acceso. El canal de cancelación (RN9) no cambia esto: dice por
+  dónde se canceló, no qué persona lo hizo.
+- **Canales de otras specs**: la 001 define los tres canales y cómo se ven en la agenda, pero solo produce
+  cancelaciones por recepción. Hasta que se integren la 002 y la 003 no habrá citas con los canales portal
+  y email.
 - **Catálogo sin gestión**: profesionales y servicios proceden de los datos cargados; la 001 no ofrece
   pantallas para crearlos, editarlos ni borrarlos.
 - **Fichas de paciente**: la 001 solo permite crearlas durante el alta de cita; no permite editarlas ni
@@ -376,3 +421,7 @@ comparar el resultado completo.
 ## Fuera de alcance
 
 Van en specs propias: cualquier acceso del paciente, recordatorios, analítica y pagos online.
+
+Sobre el canal de cancelación (RN9), también quedan fuera: cancelar desde el portal (002) y desde el
+enlace del recordatorio (003), los textos que ve el paciente sobre una cita cancelada (002) y cualquier
+filtro o recuento por canal.

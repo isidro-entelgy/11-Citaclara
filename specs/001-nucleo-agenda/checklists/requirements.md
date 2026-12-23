@@ -33,4 +33,7 @@
 
 - Aclaraciones resueltas el 2026-12-22: horario de atención fijo (RN7, FR-011), alta mínima de fichas al
   reservar (FR-006) y servicios limitados a la especialidad del profesional (RN6, FR-007).
+- Enmienda del 2026-12-23, aprobada ese mismo día: canal de cancelación, por S2 de la revisión cruzada
+  (RN9, FR-012, FR-015, FR-023, entidad Cita, escenarios 7 de la historia 2 y 7 y 8 de la historia 3).
+  Se han repasado todos los puntos y siguen superados. No se ha renumerado nada.
 - Todos los puntos superados: la especificación está lista para `/speckit-plan`.

@@ -29,7 +29,11 @@ test("[H2-E1] [FR-009] [FR-010] muestra en orden cada cita y cada hueco", async 
   const primera = await insertarCita(clinica, a("10:00"), a("10:30"), deLucia);
   await insertarCita(clinica, a("13:00"), a("13:45"));
 
-  const comun = { paciente: "Álvaro Núñez", servicio: "Consulta de nutrición" };
+  const comun = {
+    canceladaDesde: null,
+    paciente: "Álvaro Núñez",
+    servicio: "Consulta de nutrición",
+  };
   expect(await agenda(MARTES, clinica.lucia.id)).toEqual({
     profesional: clinica.lucia,
     fecha: MARTES,
@@ -70,6 +74,19 @@ test("[H2-E5] [FR-012] las canceladas y no asistidas van aparte y no ocupan tiem
     [a("09:00"), a("10:00")],
     [a("10:45"), a("20:00")],
   ]);
+});
+
+test("[H2-E7] [RN9] [FR-012] cada cancelada llega con su canal y ninguna ocupa tiempo", async () => {
+  const canales = ["recepcion", "portal", "email"] as const;
+  for (const [i, canceladaDesde] of canales.entries()) {
+    const inicio = a(`1${i}:00`);
+    const fin = a(`1${i}:45`);
+    await insertarCita(clinica, inicio, fin, { estado: "cancelada", canceladaDesde });
+  }
+  const { citas, noOcupan, huecos } = await agenda();
+  expect(citas).toEqual([]);
+  expect(noOcupan.map((c) => c.canceladaDesde)).toEqual(canales);
+  expect(huecos.map((h) => [h.inicio, h.fin])).toEqual([[a("09:00"), a("20:00")]]);
 });
 
 test("[H2-E6] [FR-011] en fin de semana está cerrada y no hay huecos", async () => {

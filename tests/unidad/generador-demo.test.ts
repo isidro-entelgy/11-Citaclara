@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
 import { type Demo, generarDemo } from "../../src/demo/generador.ts";
 import { calcularHuecos, ocupaTiempo } from "../../src/dominio/huecos.ts";
@@ -51,6 +52,14 @@ test("[FR-022] hay 40 pacientes distintos con nombre, teléfono y email ficticio
 describe("[FR-025] determinismo", () => {
   test("[FR-025] la misma semilla y fecha dan los mismos datos", () => {
     expect(generarDemo("eleva", "2026-12-22")).toEqual(generarDemo("eleva", "2026-12-22"));
+  });
+
+  test("[FR-025] la historia que citan las demás specs no ha cambiado", () => {
+    // Huella anterior a RN9. Si cambia, dejan de valer las cifras que citan la 002 y la 004.
+    const demo = JSON.stringify(generarDemo("eleva", "2026-12-22"));
+    expect(createHash("sha256").update(demo).digest("hex")).toBe(
+      "722e51cdcbe2120b5700747bcee4c243c3783485f43e026c3ec61588c5676a38",
+    );
   });
 
   test("[FR-025] otra semilla u otra fecha dan otra historia", () => {
