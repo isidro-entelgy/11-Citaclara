@@ -23,6 +23,9 @@ export async function prepararBasePruebas(): Promise<void> {
   try {
     const existentes = await sql`SELECT 1 FROM pg_database WHERE datname = ${NOMBRE}`;
     if (existentes.length === 0) await sql`CREATE DATABASE ${sql(NOMBRE)}`;
+    // Sin esperar al disco en cada escritura, que con Docker agotaba el tiempo de los tests. Solo
+    // afecta a lo que sobrevive a un apagón: bloqueos, transacciones y restricciones no cambian.
+    await sql`ALTER DATABASE ${sql(NOMBRE)} SET synchronous_commit = off`;
   } finally {
     await sql.end();
   }

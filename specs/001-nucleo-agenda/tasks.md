@@ -135,15 +135,15 @@ de un segundo cambio.
 
 ### Pruebas de la historia 3
 
-- [ ] T045 [P] [US3] Escribir los tests de acciones permitidas antes, justo en y después de la hora de inicio `[RN4] [FR-015] [FR-016] [H3-E4]` en `tests/unidad/estados-cita.test.ts`
-- [ ] T046 [P] [US3] Escribir los tests de `[H3-E1]` a `[H3-E5]`, dos cambios simultáneos, reservar mientras se cancela o completa y citas de otra clínica `[RN1] [RN4] [FR-019]`, sin interbloqueos, y comprobar que cancelar nunca produce «no asistida» y que una cita terminada sigue reservada hasta que alguien la marca `[RN5]`, en `tests/integracion/cambiar-estado.test.ts`
-- [ ] T047 [P] [US3] Escribir el recorrido de las tres acciones, confirmar y no confirmar, y hueco liberado en ambos tamaños `[H3-E1]` a `[H3-E6]`, y la aparición de «Completada» y «No asistida» al llegar la hora de inicio con la agenda abierta `[FR-027]`, en `tests/e2e/estados.spec.ts`
+- [X] T045 [P] [US3] Escribir los tests de acciones permitidas antes, justo en y después de la hora de inicio `[RN4] [FR-015] [FR-016] [H3-E4]` en `tests/unidad/estados-cita.test.ts`
+- [X] T046 [P] [US3] Escribir los tests de `[H3-E1]` a `[H3-E5]`, dos cambios simultáneos, reservar mientras se cancela o completa y citas de otra clínica `[RN1] [RN4] [FR-019]`, sin interbloqueos, y comprobar que cancelar nunca produce «no asistida» y que una cita terminada sigue reservada hasta que alguien la marca `[RN5]`, en `tests/integracion/cambiar-estado.test.ts`
+- [X] T047 [P] [US3] Escribir el recorrido de las tres acciones, confirmar y no confirmar, y hueco liberado en ambos tamaños `[H3-E1]` a `[H3-E6]`, y la aparición de «Completada» y «No asistida» al llegar la hora de inicio con la agenda abierta `[FR-027]`, en `tests/e2e/estados.spec.ts`
 
 ### Implementación de la historia 3
 
-- [ ] T048 [P] [US3] Implementar los cambios permitidos en `src/dominio/estados-cita.ts`
-- [ ] T049 [US3] Añadir `cambiarEstadoCita` a `src/servidor/citas.ts` con la secuencia «Cambiar el estado» de data-model.md, y exponerla en `src/acciones/citas.ts`
-- [ ] T050 [US3] Crear las acciones y su diálogo de confirmación en `src/components/agenda/acciones-cita.tsx` e integrarlos en `src/components/agenda/tarjeta-cita.tsx`, con las acciones ajustadas a la hora actual de T043 `[FR-027]`
+- [X] T048 [P] [US3] Implementar los cambios permitidos en `src/dominio/estados-cita.ts`
+- [X] T049 [US3] Añadir `cambiarEstadoCita` a `src/servidor/citas.ts` con la secuencia «Cambiar el estado» de data-model.md, y exponerla en `src/acciones/citas.ts`
+- [X] T050 [US3] Crear las acciones y su diálogo de confirmación en `src/components/agenda/acciones-cita.tsx` e integrarlos en `src/components/agenda/tarjeta-cita.tsx`, con las acciones ajustadas a la hora actual de T043 `[FR-027]`
 
 **Control**: cada cita se cierra una sola vez y la agenda lo refleja.
 

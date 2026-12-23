@@ -16,3 +16,14 @@ export async function crearCita(datos: servidor.DatosDeCita): Promise<Resultado<
   if (resultado.ok) refresh();
   return resultado;
 }
+
+export async function cambiarEstadoCita(
+  datos: servidor.CambioDeEstado,
+): Promise<Resultado<{ cita: Cita }>> {
+  const resultado = await ejecutar("cambiarEstadoCita", (contexto) =>
+    servidor.cambiarEstadoCita(contexto, comoTextos(datos, ["citaId", "estado"])),
+  );
+  // La agenda que se está viendo llega ya actualizada con la respuesta (FR-014).
+  if (resultado.ok) refresh();
+  return resultado;
+}

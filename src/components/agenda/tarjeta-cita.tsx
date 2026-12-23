@@ -1,7 +1,9 @@
 import { cn } from "cn";
 import { CheckIcon, ClockIcon, UserXIcon, XIcon } from "lucide-react";
+import { accionesPermitidas } from "@/dominio/estados-cita";
 import type { EstadoCita } from "@/dominio/tipos";
 import type { CitaDeAgenda } from "@/servidor/agenda";
+import { AccionesCita } from "./acciones-cita";
 import { alturaPorDuracion, Horas } from "./tramo";
 
 const ESTADOS: Record<EstadoCita, { texto: string; Icono: typeof ClockIcon; estilo: string }> = {
@@ -11,10 +13,22 @@ const ESTADOS: Record<EstadoCita, { texto: string; Icono: typeof ClockIcon; esti
   no_asistida: { texto: "No asistida", Icono: UserXIcon, estilo: "" },
 };
 
-export function TarjetaCita({ cita }: { cita: CitaDeAgenda }) {
+type Props = {
+  cita: CitaDeAgenda;
+  /** `null` hasta conocer la hora actual: mientras tanto solo se ofrece lo que no depende de ella. */
+  ahora: Date | null;
+  alCambiar: (citaId: string | null) => void;
+};
+
+export const idDeTarjeta = (citaId: string) => `cita-${citaId}`;
+
+export function TarjetaCita({ cita, ahora, alCambiar }: Props) {
+  const permitidas = accionesPermitidas(cita, ahora ?? new Date(0));
   const { texto, Icono, estilo } = ESTADOS[cita.estado];
   return (
     <article
+      id={idDeTarjeta(cita.id)}
+      tabIndex={-1}
       style={alturaPorDuracion(cita)}
       className={cn("rounded-lg border px-4 py-3 wrap-anywhere", estilo)}
     >
@@ -27,6 +41,9 @@ export function TarjetaCita({ cita }: { cita: CitaDeAgenda }) {
       </div>
       <p className="mt-1 font-medium">{cita.paciente}</p>
       <p>{cita.servicio}</p>
+      {permitidas.length > 0 && (
+        <AccionesCita cita={cita} permitidas={permitidas} alCambiar={alCambiar} />
+      )}
     </article>
   );
 }

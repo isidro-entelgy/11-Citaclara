@@ -12,6 +12,9 @@ process.env.CLAVE_SAL = "sal-solo-para-pruebas";
 export default defineConfig({
   testDir: "tests/e2e",
   globalSetup: "./tests/e2e/preparacion.ts",
+  // Incluye el arranque del navegador, que en Windows puede tardar más de 10 segundos. Cada
+  // comprobación conserva su límite de 5, así que una pantalla lenta sigue haciendo fallar el test.
+  timeout: 60_000,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: "list",

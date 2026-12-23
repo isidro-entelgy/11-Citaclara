@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { proponerHoras, siguienteHueco } from "@/dominio/huecos";
 import type { Agenda } from "@/servidor/agenda";
-import { TarjetaCita } from "./tarjeta-cita";
+import { idDeTarjeta, TarjetaCita } from "./tarjeta-cita";
 import { TarjetaHueco } from "./tarjeta-hueco";
 
 const MINUTO_MS = 60_000;
@@ -38,11 +38,23 @@ export function AgendaDia({ agenda }: { agenda: Agenda }) {
   const huecos = ahora ? proponerHoras(agenda.huecos, ahora) : agenda.huecos;
   const siguiente = siguienteHueco(huecos);
 
+  // Al cerrar una cita desaparecen sus botones, y puede cambiar de sección: el foco va con ella.
+  const cambiada = useRef<string | null>(null);
+  const alCambiar = (citaId: string | null) => {
+    cambiada.current = citaId;
+  };
+  useEffect(() => {
+    const cita = [...citas, ...noOcupan].find((c) => c.id === cambiada.current);
+    if (!cita || cita.estado === "reservada") return;
+    cambiada.current = null;
+    document.getElementById(idDeTarjeta(cita.id))?.focus();
+  }, [citas, noOcupan]);
+
   const tramos = [
     ...citas.map((cita) => ({
       clave: cita.id,
       inicio: cita.inicio,
-      tarjeta: <TarjetaCita cita={cita} />,
+      tarjeta: <TarjetaCita cita={cita} ahora={ahora} alCambiar={alCambiar} />,
     })),
     ...huecos.map((hueco) => ({
       clave: hueco.inicio.toISOString(),
@@ -79,7 +91,7 @@ export function AgendaDia({ agenda }: { agenda: Agenda }) {
           <ul className="grid gap-2">
             {noOcupan.map((cita) => (
               <li key={cita.id}>
-                <TarjetaCita cita={cita} />
+                <TarjetaCita cita={cita} ahora={ahora} alCambiar={alCambiar} />
               </li>
             ))}
           </ul>
